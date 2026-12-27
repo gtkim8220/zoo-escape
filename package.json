@@ -1,0 +1,8 @@
+{
+  "name": "zoo-escape",
+  "version": "1.0.0",
+  "private": true,
+  "description": "한밤의 동물원 탈출 - 동물이 되어 3층 실내 동물원을 빠져나가는 3D 잠입 게임",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}

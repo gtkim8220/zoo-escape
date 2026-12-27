@@ -1,0 +1,7 @@
+services:
+  zoo-escape:
+    build: .
+    image: gtkim8220/zoo-escape:latest
+    ports:
+      - "8092:8080"
+    restart: unless-stopped
