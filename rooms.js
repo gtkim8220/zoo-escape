@@ -1,6 +1,6 @@
 // 온라인 경주 방: 다른 꾸러미 없이 웹소켓을 직접 처리해요 (방은 메모리에만 있고 저장하지 않아요)
 const crypto = require("crypto");
-const DIFFS = ["easy", "normal", "hard", "hell"], MAXROOM = 300, MAXCONN = 1500, GRACE = 30000;
+const DIFFS = ["easy", "normal", "hard", "hell"], MAPS = ["in", "out", "rin", "rout"], mapOf = m => (MAPS.includes(m) ? m : "in"), MAXROOM = 300, MAXCONN = 1500, GRACE = 30000;
 const rooms = new Map(), conns = new Set();
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>&"'`\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n);
 const keyOf = k => (/^[a-z0-9]{1,20}$/.test(k) ? k : "lion"), num = (v, a, b, d) => (Number.isFinite(+v) ? Math.min(b, Math.max(a, +v)) : d);
@@ -23,9 +23,9 @@ class Conn {
 }
 const out = (r, o, not) => { for (const p of r.ps) if (p !== not && p.c) p.c.send(o); };
 const busy = r => r.ps.some(p => p.st === "play");
-const pub = r => ({ code: r.code, n: r.ps.length, max: r.max, diff: r.diff, host: r.ps[0] ? r.ps[0].name : "", key: r.ps[0] ? r.ps[0].key : "lion" });
+const pub = r => ({ code: r.code, n: r.ps.length, max: r.max, diff: r.diff, map: r.map, host: r.ps[0] ? r.ps[0].name : "", key: r.ps[0] ? r.ps[0].key : "lion" });
 const view = r => r.ps.map(p => ({ id: p.id, name: p.name, key: p.key, st: p.st, on: p.on, rank: p.rank, time: p.time, cg: p.cg, off: p.c ? 0 : 1 }));
-function sync(r) { for (const p of r.ps) if (p.c) p.c.send({ t: "room", code: r.code, max: r.max, diff: r.diff, seed: r.seed, you: p.id, tok: p.tok, host: r.ps[0].id, busy: busy(r), ps: view(r) }); }
+function sync(r) { for (const p of r.ps) if (p.c) p.c.send({ t: "room", code: r.code, max: r.max, diff: r.diff, map: r.map, seed: r.seed, you: p.id, tok: p.tok, host: r.ps[0].id, busy: busy(r), ps: view(r) }); }
 function drop(p) { const r = p.r; clearTimeout(p.t); const i = r.ps.indexOf(p); if (i < 0) return; r.ps.splice(i, 1); if (p.c) p.c.p = null; if (!r.ps.length) { clearTimeout(r.go); rooms.delete(r.code); return; } if (r.go) { clearTimeout(r.go); r.go = null; for (const q of r.ps) if (q.st === "play") q.st = "wait"; out(r, { t: "stop" }); } out(r, { t: "left", id: p.id, name: p.name }); sync(r); }
 function start(r) { // 정한 사람 수만큼 모이면 5초 세고 모두 같이 출발해요
   if (r.go || r.ps.length !== r.max || r.ps.some(p => p.st !== "wait" || !p.c)) return; r.done = 0; for (const p of r.ps) { p.st = "play"; p.on = p.rank = p.time = p.cg = 0; } sync(r); r.t0 = Date.now() + 5000; out(r, { t: "go", ms: 5000 }); r.go = setTimeout(() => { r.go = null; }, 5000); r.go.unref();
@@ -36,9 +36,9 @@ function handle(c, m) {
   if (m.t === "list") return c.send({ t: "rooms", l: [...rooms.values()].filter(r => r.ps.length < r.max && !busy(r) && r.open).slice(-30).reverse().map(pub) });
   if (m.t === "create" || m.t === "join") {
     if (p) { c.p = null; p.c = null; drop(p); }
-    if (m.t === "create") { if (rooms.size >= MAXROOM) return c.send({ t: "err", m: "지금은 방이 너무 많아요. 조금 있다가 해 주세요" }); let code; do code = String(crypto.randomInt(1000, 10000)); while (rooms.has(code)); const q = { code, max: Math.round(num(m.max, 2, 8, 2)), diff: DIFFS.includes(m.diff) ? m.diff : "easy", seed: Math.round(num(m.seed, 0, 1e6, 1)), open: m.open !== 0, ps: [], ids: 0, go: null, done: 0 }; rooms.set(code, q); return add(c, q, m); }
+    if (m.t === "create") { if (rooms.size >= MAXROOM) return c.send({ t: "err", m: "지금은 방이 너무 많아요. 조금 있다가 해 주세요" }); let code; do code = String(crypto.randomInt(1000, 10000)); while (rooms.has(code)); const q = { code, max: Math.round(num(m.max, 2, 8, 2)), diff: DIFFS.includes(m.diff) ? m.diff : "easy", map: mapOf(m.map), seed: Math.round(num(m.seed, 0, 1e6, 1)), open: m.open !== 0, ps: [], ids: 0, go: null, done: 0 }; rooms.set(code, q); return add(c, q, m); }
     const q = rooms.get(String(m.code)); if (!q) return c.send({ t: "err", m: "그런 방이 없어요. 번호를 다시 확인해 주세요" }); if (busy(q)) return c.send({ t: "err", m: "벌써 시작한 방이에요" }); if (q.ps.length >= q.max) return c.send({ t: "err", m: "방이 꽉 찼어요" });
-    if (Math.round(+m.seed) !== q.seed) return c.send({ t: "seed", code: q.code, seed: q.seed }); return add(c, q, m);
+    if (Math.round(+m.seed) !== q.seed || mapOf(m.map) !== q.map) return c.send({ t: "seed", code: q.code, seed: q.seed, map: q.map }); return add(c, q, m);
   }
   if (m.t === "back") { const q = rooms.get(String(m.code)), o = q && q.ps.find(p => p.tok === m.tok); if (!o) return c.send({ t: "gone" }); clearTimeout(o.t); if (o.c && o.c !== c) { o.c.p = null; o.c.close(); } o.c = c; c.p = o; sync(q); start(q); return; }
   if (!p) return;
