@@ -11,7 +11,7 @@
 
 ```
 npm start            # http://localhost:8080
-docker compose up -d # http://localhost:8092
+docker compose up -d # http://localhost:3006
 ```
 
 ## 동물 모형 다시 만들기
