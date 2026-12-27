@@ -5,7 +5,7 @@ const path = require("path");
 
 const PORT = Number(process.env.PORT) || 8080;
 const PUBLIC = path.join(__dirname, "public");
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".webp": "image/webp" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml", ".webp": "image/webp", ".webmanifest": "application/manifest+json" };
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
@@ -21,4 +21,5 @@ const server = http.createServer((req, res) => {
   });
 });
 
+require("./rooms").attach(server);
 server.listen(PORT, () => console.log(`한밤의 동물원 탈출 서버: http://localhost:${PORT}`));

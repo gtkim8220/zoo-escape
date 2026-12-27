@@ -22,7 +22,7 @@ const TUT = {
   // 가만히 서 있는 연습용 사육사
   async keeper(s) { const P = G.P; let q = null, bs = 1e9; for (let i = 0; i < 300; i++) { const p = PPL.pt(P.f), d = Math.hypot(p[0] - P.x, p[1] - P.z), k = Math.abs(d - 7) + (MAP.clear(P.f, P.x, P.z, p[0], p[1]) ? 0 : 20); if (d > 5 && k < bs) { bs = k; q = p; } } PPL.clear(); G.D = { ...DIFF.easy, r: 0, fov: 0 }; const e = await PPL.add('k', P.f, q[0], q[1]); if (!this.on || this.s !== s) { PPL.clear(); return; } e.hf = P.f; e.st = 'idle'; e.tm = 1e9; e.ry = Math.atan2(-(P.z - e.z), P.x - e.x); s.e = e; },
   async start() {
-    if (this.bz || this.on || G.mode !== 'menu') return; this.bz = 1; SFX.init(); this.pk = G.key; this.pd = G.df; $('tutB').textContent = '준비하는 중…';
+    if (this.bz || this.on || NET.r || G.mode !== 'menu') return; this.bz = 1; SFX.init(); this.pk = G.key; this.pd = G.df; $('tutB').textContent = '준비하는 중…';
     try { await choose('fox'); if (G.key !== 'fox' || !G.P || G.P.key !== 'fox') return; G.df = 'easy'; this.on = 1; await G.start(); if (G.mode !== 'play') { this.off(); return; } PPL.clear(); G.D = { ...DIFF.easy, r: 0, fov: 0 }; WAY.L = ['dig']; WAY.used.clear(); WAY.setup(G); G.P.fo = 1; $('toast').style.opacity = 0; document.body.classList.add('tut'); $('tut').classList.remove('hide'); this.go(0); }
     finally { this.bz = 0; $('tutB').textContent = '📘 튜토리얼'; }
   },
