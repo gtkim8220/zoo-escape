@@ -137,4 +137,5 @@ out.pinkelephant = kin('elephant', 'babyelephant', A => { A.meta.sc = .5; });
 out.babyelephant = out.pinkelephant; delete out.pinkelephant;
 out.blackrhino = kin('rhino', 'blackrhino', A => { A.meta.sc = .92; const a = hex('#5d5853'), b = hex('#3a3633'); A.base = (x, y, z, N) => mix(a, b, nz(x, y, z, .2)); });
 out.pygmyhippo = kin('hippo', 'pygmyhippo', A => { A.meta.sc = .56; const a = hex('#3f3a3e'), b = hex('#262226'), P = hex('#8a6a6c'); A.base = (x, y, z, N) => mix(mix(a, b, nz(x, y, z, .2)), P, ss(.1, -.7, N[1]) * .6); });
+Object.defineProperty(out, '_X', { value: { dog, dogBase, catBase, catFace, longTail, bush, rod, rb, flat } });
 module.exports = out;

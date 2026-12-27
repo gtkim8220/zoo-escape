@@ -1,10 +1,19 @@
 // 3층짜리 실내 동물원: 지도, 벽, 사육장, 나무·바위·풀, 빛
 // 맵 종류: rad 방사형(가운데 광장에서 길이 뻗어요), out 야외
-const MAPS = { in: { n: '실내', i: '🏢', d: '3층짜리 실내 동물원' }, out: { n: '야외', i: '🌳', d: '밤하늘 아래 넓은 동물원', out: 1 }, rin: { n: '실내 방사형', i: '☀️', d: '유리 지붕 광장 · 랜덤 시작', rad: 1 }, rout: { n: '야외 방사형', i: '🌌', d: '둥근 야외 공원 · 랜덤 시작', rad: 1, out: 1 } };
-const MAPK = (() => { let k = new URLSearchParams(location.search).get('map'); if (!k) try { k = JSON.parse(localStorage.zooEscape || '{}').map; } catch (e) { } return Object.prototype.hasOwnProperty.call(MAPS, k) ? k : 'in'; })(), RAD = !!MAPS[MAPK].rad, OUT = !!MAPS[MAPK].out;
-const T = 2, W = RAD ? 91 : 74, D = RAD ? 91 : 52, NF = MAPK === 'in' ? 3 : 1, FH = 8, WH = 6.6;
+const MAPS = { in: { n: '실내', i: '🏢', d: '3층짜리 실내 동물원' }, out: { n: '야외', i: '🌳', d: '밤하늘 아래 넓은 동물원', out: 1 }, rin: { n: '실내 방사형', i: '☀️', d: '유리 지붕 광장 · 랜덤 시작', rad: 1 }, rout: { n: '야외 방사형', i: '🌌', d: '둥근 야외 공원 · 랜덤 시작', rad: 1, out: 1 }, my: { n: '맵 만들기', i: '🛠️', d: '내 맵을 만들어 놀아요' } };
+// 내 맵: 주소에 적힌 글자(mc)나 마지막에 놀던 맵. 규칙에 안 맞으면 실내 맵으로 가요
+const MYC0 = new URLSearchParams(location.search), MYC = (() => { try { return MYC0.get('mc') || (JSON.parse(localStorage.zooEscape || '{}').myc || ''); } catch (e) { return MYC0.get('mc') || ''; } })();
+const MAPK = (() => { let k = MYC0.get('map'); if (!k) try { k = JSON.parse(localStorage.zooEscape || '{}').map; } catch (e) { } if (k === 'my') { const M = MYL.dec(MYC); return M && MYL.check(M).ok ? k : 'in'; } return Object.prototype.hasOwnProperty.call(MAPS, k) ? k : 'in'; })(), RAD = !!MAPS[MAPK].rad, MYU = MAPK === 'my', MY = MYU ? MYL.dec(MYC) : null, OUT = MY ? !!MY.out : !!MAPS[MAPK].out, RSP = RAD || !!(MY && MY.rand); if (MYU) MAPS.my.n = MY.name;
+const MQ = k => k === 'my' && MYU ? 'my&mc=' + MYC : k; // 주소에 붙이는 맵 이름
+const T = 2, W0 = RAD ? 91 : MY ? MY.W : 74, W = MY ? W0 : W0 + 23, D = RAD ? 91 : MY ? MY.D : 52, NF = MAPK === 'in' ? 3 : 1, FH = 8, WH = 6.6;
 // 가운데 나무 자리(CX0, CZ0), 정문 가운데 x(GX)와 문 앞 z(GZ), 문이 막는 칸(GC)
-const CX0 = RAD ? 91 : 74, CZ0 = RAD ? 91 : 52, GX = RAD ? 91 : 75, GZ = D * T - 2, GC = RAD ? [44, 45, 46] : [36, 37, 38];
+const CX0 = RAD ? 91 : W0, CZ0 = RAD ? 91 : D, GX = RAD ? 91 : W0 + 1, GZ = D * T - 2, GC = RAD ? [44, 45, 46] : [W0 / 2 - 1, W0 / 2, W0 / 2 + 1];
+// 곤충관: 동물원 동쪽 담 너머에 따로 지은 별관이에요. 짧은 유리 복도(d0~d1 줄)로 이어져요. W0 은 동물원만의 너비
+const AN = MY ? null : { x0: W0 + 2, x1: W0 + 21, z0: RAD ? 37 : 30, z1: RAD ? 53 : 45, d0: RAD ? 44 : 36, d1: RAD ? 46 : 39, c0: W0 - (RAD ? 3 : 1),
+  // 별관 칸이면 0(길)·1(벽), 아니면 undefined
+  at(i, j) { if (i >= this.x0 && i <= this.x1 && j >= this.z0 && j <= this.z1) return i > this.x0 && i < this.x1 && j > this.z0 && j < this.z1 || i === this.x0 && j >= this.d0 && j <= this.d1 ? 0 : 1; return i >= this.c0 && i < this.x0 && j >= this.d0 && j <= this.d1 ? 0 : undefined; },
+  in(i, j) { return i > this.x0 && i < this.x1 && j > this.z0 && j < this.z1; },
+  add(M) { const r = M.an = { f: 0, i: 99, n: M.rooms.length, an: 1, x0: this.x0, x1: this.x1, z0: this.z0, z1: this.z1, fr: 'S', fy: 0, U: this.x1 - this.x0 - 1, V: this.z1 - this.z0 - 1, cx: (this.x0 + this.x1 + 1) / 2 * T, cz: (this.z0 + this.z1 + 1) / 2 * T, ox: (this.x0 + 1) * T }; M.rooms.push(r); for (let j = 0; j < D; j++) for (let i = this.c0; i < W; i++) { const v = this.at(i, j); if (v !== undefined) M.S[0][i + j * W] = v; if (this.in(i, j)) M.R[0][i + j * W] = r.n; } } };
 const rnd = (() => { let s = 1; const f = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; f.seed = v => { s = (v % 2147483646) + 1; }; return f; })();
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, sst = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -23,6 +32,7 @@ const MAP = {
       carve(f, 1, 72, 12, 15); carve(f, 1, 72, 36, 39); carve(f, 15, 18, 1, 50); carve(f, 55, 58, 1, 50); carve(f, 33, 40, 1, 50); if (f) carve(f, 35, 38, 18, 33, 3);
       let i = 0; for (const z of CZ) for (const x of CX) { const r = { f, i: i++, x0: x[0], x1: x[1], z0: z[0], z1: z[1], fr: z[2], n: this.rooms.length, fy: z[2] === 'S' ? -1.5708 : 1.5708 }; carve(f, r.x0 + 1, r.x1 - 1, r.z0 + 1, r.z1 - 1); r.U = r.x1 - r.x0 - 1; r.V = r.z1 - r.z0 - 1; r.cx = (r.x0 + r.x1 + 1) / 2 * T; r.cz = (r.z0 + r.z1 + 1) / 2 * T; r.ox = (r.x0 + 1) * T; for (let a = r.z0 + 1; a < r.z1; a++) for (let b = r.x0 + 1; b < r.x1; b++) this.R[f][this.id(b, a)] = r.n; this.rooms.push(r); }
     }
+    AN.add(this);
     // 계단
     const R = (f, x0, x1, z0, z1, dir) => { this.ramps.push({ f, x0, x1, z0, z1, dir }); const lo = dir < 0 ? [z0, z0 + 3] : [z1 - 3, z1], hi = dir < 0 ? [z1 - 3, z1] : [z0, z0 + 3]; carve(f, x0, x1, lo[0], lo[1], 3); carve(f + 1, x0, x1, hi[0], hi[1], 3); const s = x0 < 36 ? x1 + 1 : x0 - 1; carve(f, s, s, z0, z1, 3); carve(f + 1, s, s, z0, z1, 3); };
     this.ramps = []; if (NF === 1) return; R(0, 33, 34, 3, 10, -1); R(1, 39, 40, 3, 10, -1); R(0, 33, 34, 41, 48, 1); R(1, 39, 40, 41, 48, 1);

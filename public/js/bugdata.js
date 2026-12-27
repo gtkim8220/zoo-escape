@@ -1,0 +1,217 @@
+// 곤충관 식구들: 곤충, 절지류(거미·전갈·게…), 다지류(지네·노래기)
+// 이름, 갈래, 사는 방, 빠르기, 한 줄 설명, 모양 { t 틀, L 몸길이(m), c 색… } 모양은 bugs.js 가 만들어요
+Object.assign(CATS, { insect: '곤충', arth: '절지류', myria: '다지류' });
+Object.assign(BIO, { bugf: '곤충관 꽃숲', bugd: '곤충관 모래땅', bugw: '곤충관 물가', bugn: '곤충관 밤숲' });
+const BUGB = ['bugf', 'bugd', 'bugw', 'bugn'], isBugB = b => BUGB.includes(b);
+const BUGS = (() => {
+  const L = {}, add = (cat, bio, o) => { for (const k in o) { const [n, s, d, m] = o[k]; L[k] = [n, cat, bio, s, d, m]; } };
+  const I = 'insect', A = 'arth', Y = 'myria';
+  // ===== 꽃숲 =====
+  add(I, 'bugf', {
+    rhinobeetle: ['장수풍뎅이', 3, '자기 몸보다 훨씬 무거운 것도 들어요', { t: 'beetle', L: 1.15, c: '#5a2412', c2: '#2c100a', w: .3, hn: 'rhino', ro: .22 }],
+    hercules: ['헤라클레스장수풍뎅이', 3, '세계에서 가장 긴 장수풍뎅이', { t: 'beetle', L: 1.3, c: '#a89a4a', c2: '#14110e', w: .28, hn: 'herc', pt: 'mott', p: '#2a2414', ro: .3 }],
+    atlasbeetle: ['아틀라스장수풍뎅이', 3, '뿔이 세 갈래예요', { t: 'beetle', L: 1.2, c: '#1f1a18', c2: '#141110', w: .3, hn: 'atlas', ro: .18, me: .3 }],
+    stag: ['사슴벌레', 3, '큰 턱으로 씨름해요', { t: 'beetle', L: 1.1, c: '#3a1c10', c2: '#1a0c08', w: .24, hn: 'stag', ro: .24 }],
+    goldstag: ['황금사슴벌레', 3, '금속처럼 반짝여요', { t: 'beetle', L: 1.05, c: '#c89a2a', c2: '#a8781a', w: .23, hn: 'stag2', ro: .2, me: .75 }],
+    ladybug: ['칠성무당벌레', 3, '등에 점이 일곱 개', { t: 'beetle', L: .8, c: '#d8200e', c2: '#0e0c0c', w: .42, h: .36, pt: 'lady', p: '#0c0a0a', n: 7, ro: .18, chk: '#fff6e8' }],
+    ladybug28: ['이십팔점무당벌레', 3, '점이 스물여덟 개', { t: 'beetle', L: .75, c: '#d8762a', c2: '#c0622a', w: .42, h: .36, pt: 'lady', p: '#1a0c08', n: 28, ro: .35 }],
+    flowerchafer: ['꽃무지', 3, '꽃가루를 좋아해요', { t: 'beetle', L: .85, c: '#2f9a3a', c2: '#2a8a3a', w: .32, h: .24, pt: 'mott', p: '#d8dcb0', ro: .22, me: .5 }],
+    goliath: ['골리앗꽃무지', 2, '세계에서 가장 무거운 풍뎅이', { t: 'beetle', L: 1.25, c: '#4a1e14', c2: '#f0ece0', w: .36, h: .27, pt: 'none', stp: '#14100e', ro: .5 }],
+    jewel: ['비단벌레', 4, '무지갯빛 날개를 가졌어요', { t: 'beetle', L: 1, c: '#1fae5a', c2: '#1a9a6a', w: .2, h: .17, pt: 'lane', p: '#c8321e', ro: .16, me: .8, tp: .75 }],
+    longhorn: ['장수하늘소', 3, '아주 귀한 천연기념물', { t: 'beetle', L: 1.25, c: '#8a5a2a', c2: '#4a2c16', w: .21, h: .17, an: 'long', al: 1, ro: .5, jw: 1 }],
+    rosalia: ['루리하늘소', 3, '파란 털옷을 입었어요', { t: 'beetle', L: 1, c: '#6fb4d8', c2: '#6fb4d8', w: .18, h: .15, an: 'long', al: 1.7, pt: 'lady', p: '#101418', n: 6, ro: .8, tuft: '#101418' }],
+    weevil: ['바구미', 2, '코처럼 긴 주둥이', { t: 'beetle', L: .85, c: '#7a5a34', c2: '#6a4a2a', w: .27, h: .25, hn: 'weevil', gr: 1, ro: .7 }],
+    giraffeweevil: ['기린바구미', 2, '목이 기린처럼 길어요', { t: 'beetle', L: 1.1, c: '#c01c12', c2: '#0e0c0c', w: .26, h: .2, hn: 'giraffe', ro: .2 }],
+    leafbeetle: ['잎벌레', 3, '보석처럼 작아요', { t: 'beetle', L: .75, c: '#1a4ac8', c2: '#1a3a9a', w: .34, h: .29, ro: .15, me: .8 }],
+    monarch: ['제왕나비', 4, '4천 킬로미터를 날아가요', { t: 'lep', L: .75, sp: 1.05, c: '#141010', w: { a: '#e8791a', b: '#120c0a', bw: .15, v: '#120c0a', d: '#fff8ec' } }],
+    swallowtail: ['호랑나비', 4, '날개 끝에 꼬리가 있어요', { t: 'lep', L: .8, sp: 1.1, c: '#1a1612', tail: 1, w: { a: '#f0dc8a', b: '#14100c', bw: .17, v: '#14100c', vw: 5, d: '#f0dc8a', hb: '#3a78c8', eye: '#e0501a' } }],
+    morpho: ['모르포나비', 4, '눈부신 파란 날개', { t: 'lep', L: .75, sp: 1.2, c: '#1a1614', w: { a: '#1a7af0', g: '#5ac8ff', b: '#0a0a12', bw: .16, d: '#e8f4ff', sh: .55 } }],
+    birdwing: ['비단제비나비', 4, '세계에서 가장 큰 나비 무리', { t: 'lep', L: .95, sp: 1.35, c: '#e0b81a', w: { a: '#0f1a12', b: '#0a0a0a', bw: .1, v: '#1a2a1a', band: ['#2ac86a', .42, .2], ha: '#e8c01a', sh: .35 } }],
+    cabbage: ['배추흰나비', 4, '봄을 알려 줘요', { t: 'lep', L: .7, sp: .9, c: '#6a645a', w: { a: '#f8f6ec', b: '#f0eee0', bw: .05, tipc: '#3a3834', s: [[0, .55, .55, .05, '#3a3834']] } }],
+    peacockb: ['공작나비', 4, '날개의 눈 무늬로 새를 놀래켜요', { t: 'lep', L: .75, sp: .95, c: '#3a2014', w: { a: '#b03a1a', b: '#3a2a22', bw: .1, s: [[0, .8, .72, .14, '#3a6ac8', '#f0d87a'], [1, .62, .6, .15, '#2a5ac0', '#d8c8b0']] } }],
+    owlbutter: ['부엉이나비', 3, '부엉이 눈을 닮은 무늬', { t: 'lep', L: .9, sp: 1.2, c: '#5a4430', w: { a: '#8a6a44', g: '#5a6a9a', b: '#4a3422', bw: .1, v: '#5a4230', s: [[1, .55, .5, .17, '#0e0c0a', '#e8b84a']] } }],
+    glasswing: ['유리나비', 4, '날개가 유리처럼 투명해요', { t: 'lep', L: .7, sp: .95, c: '#2a201a', w: { a: 0, b: '#5a2a16', bw: .09, v: '#4a3020' } }],
+    honeybee: ['꿀벌', 4, '춤으로 꽃의 위치를 알려요', { t: 'hym', L: .8, c: '#5a3a18', c2: '#e0981e', st: '#2a1a0c', fz: '#d8a850', wg: 1, aw: .23 }],
+    bumblebee: ['호박벌', 3, '통통한 털북숭이', { t: 'hym', L: .85, c: '#1a1612', c2: '#f0c020', st: '#15110e', fz: '#f0c830', fat: 1, wg: 1, aw: .33 }],
+    hornet: ['장수말벌', 5, '세계에서 가장 큰 말벌', { t: 'hym', L: 1.05, c: '#2a1a10', c2: '#e88a1a', st: '#2a160c', hd: '#e8901a', wg: 1, aw: .2, sting: 1, jw: 1, wc: '#a8701a' }],
+    wasp: ['쌍살벌', 4, '종이 같은 집을 지어요', { t: 'hym', L: .9, c: '#1a1410', c2: '#f0c81a', st: '#1a1410', wg: 1, aw: .16, waist: 1, sting: 1 }],
+    carpenterbee: ['어리호박벌', 3, '나무에 구멍을 파요', { t: 'hym', L: .9, c: '#141216', c2: '#141216', st: '#0e0c10', fz: '#e8c02a', fzt: 1, fat: 1, wg: 1, aw: .3, me: .3, wc: '#3a3a7a' }],
+    orchidbee: ['난초벌', 4, '초록 보석 같은 벌', { t: 'hym', L: .75, c: '#1a9a5a', c2: '#1a8ab0', st: '#127a4a', fat: 1, wg: 1, aw: .27, me: .75 }],
+    hoverfly: ['꽃등에', 5, '벌을 흉내 내는 파리', { t: 'hym', fly: 1, L: .75, c: '#6a5a2a', c2: '#f0b01a', st: '#1a120c', eye: '#8a2a1a', aw: .19, flat: 1 }],
+    mantis: ['사마귀', 3, '낫처럼 생긴 앞다리', { t: 'mantis', L: 1.25, c: '#5fae34', c2: '#8ac850' }],
+    orchidmantis: ['난초사마귀', 3, '꽃인 척 숨어 있어요', { t: 'mantis', L: 1, c: '#f8e8f0', c2: '#f0a8c8', petal: 1, ab: 1 }],
+    deadleafmantis: ['낙엽사마귀', 3, '마른 잎과 똑같아요', { t: 'mantis', L: 1.05, c: '#8a5a30', c2: '#6a4020', shield: 1 }],
+    leafinsect: ['잎사귀벌레', 2, '진짜 잎처럼 생겼어요', { t: 'stick', leaf: 1, L: 1.15, c: '#6ab83a', c2: '#4a902a' }],
+    stickinsect: ['대벌레', 2, '나뭇가지인 줄 알았죠?', { t: 'stick', L: 1.7, c: '#8a6a40', c2: '#6a4c2a' }],
+    grasshopper: ['메뚜기', 5, '멀리 뛰기 선수', { t: 'hop', L: 1.05, c: '#6aa834', c2: '#8a7a3a' }],
+    katydid: ['여치', 4, '여름 낮의 가수', { t: 'hop', L: 1, c: '#4a9a3a', c2: '#6a4a2a', al: 1.4, tall: 1, ovi: 1 }],
+    aphid: ['진딧물', 1, '개미에게 단물을 줘요', { t: 'flat', L: .6, c: '#8ad04a', c2: '#a8e060', w: .36, h: .3, corn: 1, al: .7 }],
+    stinkbug: ['노린재', 3, '건드리면 냄새가 나요', { t: 'flat', L: .85, c: '#5a8a3a', c2: '#7a5a34', w: .32, h: .15, shield: 1, hemi: 1 }],
+    treehopper: ['뿔매미', 4, '등에 뿔이 달렸어요', { t: 'cicada', L: .7, c: '#3a8a3a', c2: '#c02a1a', thorn: 1 }],
+    lanternbug: ['꽃매미', 4, '빨간 속날개를 숨겼어요', { t: 'cicada', L: .85, c: '#b0a090', c2: '#3a3230', spot: '#1a1614', hind: '#c8281a' }],
+    cicada: ['매미', 4, '땅속에서 몇 년을 살다 나와요', { t: 'cicada', L: 1, c: '#2a2a20', c2: '#5a7a3a' }],
+    lacewing: ['풀잠자리', 3, '진딧물 사냥꾼', { t: 'slim', L: .8, c: '#8ad06a', c2: '#a8e080', sp: 1, rest: 'roof', eye: '#d8a81a', al: .9, vc: '#6ab04a' }],
+    snakefly: ['약대벌레', 3, '목이 뱀처럼 길어요', { t: 'slim', L: .85, c: '#2a1c14', c2: '#8a5a2a', sp: .8, rest: 'roof', neck: .28, ovi: .3, al: .3 }],
+    scorpionfly: ['밑들이', 3, '꼬리가 전갈을 닮았어요', { t: 'slim', L: .85, c: '#2a1c12', c2: '#c8601a', sp: .8, rest: 'flat', beak: 1, scor: 1, al: .5, wb: '#2a1c14' }],
+    sawfly: ['잎벌', 3, '톱 같은 산란관이 있어요', { t: 'hym', L: .8, c: '#1a1612', c2: '#e07a1a', st: '#c0601a', wg: 1, aw: .19, thick: 1 }],
+    thrips: ['총채벌레', 3, '날개가 깃털 같아요', { t: 'slim', L: .65, c: '#3a2a1a', c2: '#6a4a2a', sp: .5, rest: 'flat', aw: .1, al: .2, fr: 1 }],
+    twistwing: ['부채벌레', 3, '눈이 산딸기 같아요', { t: 'slim', L: .65, c: '#2a1c14', c2: '#4a3222', sp: .8, one: 1, rest: 'out', berry: 1, al: .25, fan: 1 }],
+    silkworm: ['누에', 1, '비단실을 만들어요', { t: 'cater', L: 1.15, c: '#f0ece0', c2: '#d8d0bc', r: .13 }],
+    swallowcat: ['호랑나비 애벌레', 1, '놀라면 주황 뿔이 나와요', { t: 'cater', L: 1, c: '#7ac83a', c2: '#2a4a1a', r: .14, fat: 1, eyes: 1, horn: '#f08a1a' }],
+    monarchcat: ['제왕나비 애벌레', 1, '줄무늬 옷을 입었어요', { t: 'cater', L: 1, c: '#f8f0d8', c2: '#1a1612', st: '#f0c81a', r: .12, tent: 1 }],
+  });
+  add(A, 'bugf', {
+    gardenspider: ['호랑거미', 3, '지그재그 거미줄을 쳐요', { t: 'spider', L: .85, c: '#b8b0a0', c2: '#f0d02a', p: '#1a1410', pt: 'band', re: .85, lb: '#1a1410', lc: '#c89a2a' }],
+    joro: ['무당거미', 3, '황금빛 거미줄을 쳐요', { t: 'spider', L: .85, c: '#8a7a6a', c2: '#e8d83a', p: '#2a6a8a', pt: 'band', re: 1, long: 1, lb: '#e8c82a', lc: '#1a1614' }],
+    jumpspider: ['깡충거미', 5, '큰 눈으로 깡충 뛰어요', { t: 'spider', L: .8, c: '#3a3028', c2: '#5a4a3a', p: '#f0e8d8', pt: 'chev', re: .48, th: 1.6, jump: 1, fz: 1 }],
+    peacockspider: ['공작거미', 5, '춤추는 무지개 거미', { t: 'spider', L: .75, c: '#4a3a2a', c2: '#1a5ae0', p: '#f04a1a', pt: 'pea', re: .46, th: 1.5, jump: 1, fz: 1 }],
+    crabspider: ['꽃게거미', 3, '꽃 색으로 몸이 바뀌어요', { t: 'spider', L: .75, c: '#f8f0c0', c2: '#f8f0a0', p: '#e07aa0', pt: 'side', re: .7, th: 1.2, crab: 1 }],
+    spidermite: ['점박이응애', 2, '먼지만큼 작은 거미 친척', { t: 'spider', mite: 1, L: .6, c: '#d8a03a', c2: '#d8a03a', p: '#3a2a14', pt: 'side', re: .45 }],
+    velvetmite: ['털진드기', 2, '빨간 벨벳 같아요', { t: 'spider', mite: 1, L: .65, c: '#d0140e', c2: '#d8180e', p: '#a00c08', pt: 'none', re: .42, fz: 1 }],
+  });
+  // ===== 모래땅 =====
+  add(I, 'bugd', {
+    dungbeetle: ['쇠똥구리', 3, '똥 구슬을 굴려요', { t: 'beetle', L: .95, c: '#1c1a1c', c2: '#161416', w: .34, h: .25, gr: 1, ro: .3, hn: 'shovel' }],
+    scarab: ['왕쇠똥구리', 3, '이집트에서 태양의 상징', { t: 'beetle', L: 1, c: '#141618', c2: '#101214', w: .35, h: .24, ro: .22, hn: 'shovel', me: .3 }],
+    fogbeetle: ['나미브사막거저리', 4, '물구나무서서 안개를 마셔요', { t: 'beetle', L: .9, c: '#17171a', c2: '#101012', w: .27, h: .26, pt: 'bump', p: '#4a4a52', lg: 1.5, ro: .4 }],
+    bombardier: ['폭탄먼지벌레', 4, '뜨거운 가스를 뿜어요', { t: 'beetle', L: .85, c: '#1a2430', c2: '#d88a2a', w: .24, h: .17, pt: 'lady', p: '#e0a02a', n: 4, gr: 1, ro: .3 }],
+    tigerbeetle: ['길앞잡이', 5, '벌레 중에 가장 빨리 달려요', { t: 'beetle', L: .95, c: '#1a5ac0', c2: '#1a9a4a', w: .19, h: .16, pt: 'lady', p: '#f0ece0', n: 6, lg: 1.5, eye: 1.6, jw: 1, me: .7, ro: .2 }],
+    groundbeetle: ['딱정벌레', 4, '밤에 달팽이를 사냥해요', { t: 'beetle', L: 1.05, c: '#3a2a6a', c2: '#2a4a9a', w: .22, h: .17, gr: 1, jw: 1, me: .7, ro: .24 }],
+    violinbeetle: ['바이올린딱정벌레', 3, '바이올린처럼 납작해요', { t: 'beetle', L: 1.15, c: '#7a4a22', c2: '#5a3216', w: .38, h: .07, ro: .25, hn: 'violin' }],
+    clickbeetle: ['방아벌레', 3, '딱 소리를 내며 튀어 올라요', { t: 'beetle', L: .95, c: '#5a3a22', c2: '#4a2c18', w: .17, h: .14, gr: 1, ro: .4, tp: .8 }],
+    ant: ['일개미', 4, '몸무게의 50배를 들어요', { t: 'hym', ant: 1, L: .9, c: '#2a1a14', c2: '#241610' }],
+    fireant: ['불개미', 4, '뗏목을 만들어 물을 건너요', { t: 'hym', ant: 1, L: .8, c: '#b03a16', c2: '#6a1e0e' }],
+    leafcutter: ['가위개미', 4, '잎을 잘라 버섯을 키워요', { t: 'hym', ant: 1, L: .95, c: '#a04a1e', c2: '#8a3a16', leaf: 1, spine: 1 }],
+    armyant: ['군대개미', 4, '갈고리 턱을 가진 병사', { t: 'hym', ant: 1, L: 1.05, c: '#8a4a22', c2: '#5a2c14', hd: '#d8a060', big: 1 }],
+    bulletant: ['총알개미', 4, '쏘이면 하루 종일 아파요', { t: 'hym', ant: 1, L: 1.1, c: '#241612', c2: '#1a100e', sting: 1 }],
+    honeypot: ['꿀단지개미', 1, '배에 꿀을 가득 담아요', { t: 'hym', ant: 1, L: .95, c: '#7a4a1e', c2: '#f0a01a', pot: 1 }],
+    termite: ['흰개미', 3, '사실은 바퀴벌레의 친척', { t: 'flat', L: .8, c: '#e8d4a8', c2: '#f0e4c8', w: .17, h: .15, hd: '#b8702a', big: 1, al: .35, jw: 1 }],
+    velvetant: ['개미벌', 3, '털옷 입은 날개 없는 벌', { t: 'hym', ant: 1, L: .9, c: '#c0240e', c2: '#c8280e', st: '#141010', fz: '#d8341a', sting: 1 }],
+    spiderwasp: ['대모벌', 5, '타란툴라를 사냥해요', { t: 'hym', L: 1.1, c: '#12182a', c2: '#141c34', st: '#0e1424', wg: 1, aw: .16, waist: 1, sting: 1, wc: '#e0641a', me: .5 }],
+    locust: ['풀무치', 5, '구름처럼 떼 지어 날아요', { t: 'hop', L: 1.1, c: '#c0a05a', c2: '#6a4a24', dot: 1 }],
+    robberfly: ['파리매', 5, '날면서 사냥해요', { t: 'hym', fly: 1, L: .95, c: '#5a4a34', c2: '#8a6a3a', st: '#2a1e12', eye: '#2a4a2a', aw: .12, long: 1, fz: '#a88a5a' }],
+    antlion: ['명주잠자리', 3, '애벌레는 개미지옥을 파요', { t: 'slim', L: 1, c: '#4a3a2a', c2: '#6a5236', sp: 1, rest: 'roof', al: .25, club: 1, wb: '#5a4230' }],
+    antlionlarva: ['개미귀신', 2, '모래 함정의 주인', { t: 'flat', L: .8, c: '#8a7050', c2: '#6a5236', w: .3, h: .19, big: 0, sick: 1, fz: '#5a442c', al: .1 }],
+    kissingbug: ['침노린재', 3, '바늘 같은 주둥이', { t: 'flat', L: .95, c: '#1e1814', c2: '#c04a1a', w: .25, h: .12, hemi: 1, neck: 1, beak: 1, edge: '#c84a1a' }],
+    webspinner: ['흰개미붙이', 3, '앞발로 비단 굴을 짜요', { t: 'flat', L: .85, c: '#4a3020', c2: '#5a3c28', w: .1, h: .09, al: .45, glove: 1, cerci: .1 }],
+    heelwalker: ['대벌레붙이', 3, '2002년에 새로 알려진 무리', { t: 'flat', L: .85, c: '#8a7a4a', c2: '#a08a54', w: .13, h: .13, al: .6, cerci: .06, lg: 1.2 }],
+    zoraptera: ['민벌레', 3, '아주 작고 드문 곤충', { t: 'flat', L: .6, c: '#8a6a4a', c2: '#a08060', w: .16, h: .13, al: .35, bead: 1 }],
+  });
+  add(A, 'bugd', {
+    emperorscorpion: ['황제전갈', 3, '자외선에서 파랗게 빛나요', { t: 'scorp', L: 1.2, c: '#14161c', c2: '#1a1c26', cl: 1.35, ro: .2 }],
+    deathstalker: ['데스스토커전갈', 4, '가느다란 집게, 무서운 독', { t: 'scorp', L: 1.05, c: '#d8b04a', c2: '#c89a3a', cl: .65, th: 1.15 }],
+    bluescorpion: ['아시아숲전갈', 3, '검푸른 갑옷', { t: 'scorp', L: 1.15, c: '#14242c', c2: '#1c3a44', cl: 1.2, ro: .18, me: .3 }],
+    tarantula: ['타란툴라', 3, '털이 복슬복슬해요', { t: 'spider', L: 1.15, c: '#3a2418', c2: '#2a1a12', p: '#c8703a', pt: 'none', re: .95, th: 2, fz: 1, knee: '#e0782a' }],
+    bluetarantula: ['코발트블루타란툴라', 4, '파란 다리의 보석', { t: 'spider', L: 1.05, c: '#4a5a6a', c2: '#4a4a4a', p: '#1a1a1a', pt: 'chev', re: .95, th: 1.7, fz: 1, lc: '#1a4ae0' }],
+    goliathspider: ['골리앗새잡이거미', 3, '세계에서 가장 큰 거미', { t: 'spider', L: 1.4, c: '#5a3a22', c2: '#4a2c1a', p: '#6a4428', pt: 'none', re: 1, th: 2.1, fz: 1 }],
+    trapdoor: ['문닫이거미', 3, '땅에 뚜껑 달린 집을 지어요', { t: 'spider', L: .95, c: '#1e1614', c2: '#4a3a30', p: '#2a1e18', pt: 'band', re: .68, th: 1.8, ro: .25 }],
+    camelspider: ['낙타거미', 5, '거미가 아닌 달리기 왕', { t: 'spider', sol: 1, L: 1.2, c: '#d8a860', c2: '#a87a44', p: '#7a5428', pt: 'band', re: 1.05, th: 1.2, fz: 1 }],
+    blackwidow: ['검은과부거미', 3, '배에 빨간 모래시계', { t: 'spider', L: .85, c: '#0e0c0e', c2: '#0c0a0c', p: '#e01a10', pt: 'hour', re: 1, th: .8, ball: 1, ro: .1 }],
+    vinegaroon: ['식초전갈', 3, '식초 냄새를 뿜어요', { t: 'scorp', whip: 1, L: 1.1, c: '#2a1814', c2: '#3a201a', cl: .95 }],
+    pseudoscorpion: ['의갈', 3, '꼬리 없는 꼬마 전갈', { t: 'scorp', notail: 1, L: .8, c: '#8a4a26', c2: '#b8864a', cl: 1.2 }],
+    tick: ['진드기', 1, '풀숲에서 기다려요', { t: 'spider', mite: 1, L: .7, c: '#7a3a1e', c2: '#8a5a34', p: '#3a1a10', pt: 'tick', re: .5, ro: .3 }],
+  });
+  // ===== 물가 =====
+  add(I, 'bugw', {
+    dragonfly: ['고추잠자리', 5, '빨간 가을 손님', { t: 'slim', drag: 1, L: 1.05, c: '#c8200e', c2: '#d82a12', sp: 1, eye: '#a01a10' }],
+    emperordragon: ['왕잠자리', 5, '사냥 성공률이 95%예요', { t: 'slim', drag: 1, L: 1.25, c: '#4a9a3a', c2: '#2a7ac0', sp: 1.1, eye: '#2a6a8a', bnd: '#101418' }],
+    damselfly: ['실잠자리', 4, '바늘처럼 가늘어요', { t: 'slim', drag: 1, dam: 1, L: 1.05, c: '#1a6ad0', c2: '#2a8af0', sp: .75, rest: 'up', bnd: '#0e1420' }],
+    demoiselle: ['물잠자리', 4, '검은 날개로 춤춰요', { t: 'slim', drag: 1, dam: 1, L: 1.05, c: '#0e7a4a', c2: '#1a9a6a', sp: .8, rest: 'up', dark: '#0e1024', me: .6 }],
+    mayfly: ['하루살이', 3, '어른이 되면 하루쯤 살아요', { t: 'slim', L: .8, c: '#8a6a44', c2: '#b8986a', sp: .8, rest: 'up', tails: 3, may: 1, al: .1 }],
+    stonefly: ['강도래', 3, '맑은 물에만 살아요', { t: 'slim', L: .9, c: '#4a3a24', c2: '#6a5230', sp: .85, rest: 'flat', tails: 2, al: .7, aw: .1 }],
+    caddisfly: ['날도래', 3, '애벌레는 돌로 집을 지어요', { t: 'slim', L: .85, c: '#6a4a2a', c2: '#8a6438', sp: .85, rest: 'roof', al: 1.1, brown: '#8a6438' }],
+    dobsonfly: ['뱀잠자리', 3, '엄청나게 긴 턱', { t: 'slim', L: 1.2, c: '#5a4430', c2: '#7a5e40', sp: 1, rest: 'flat', tusk: 1, al: .5, aw: .09, wb: '#5a4a38' }],
+    waterstrider: ['소금쟁이', 5, '물 위를 걸어요', { t: 'flat', L: .9, c: '#2a2218', c2: '#4a3a28', w: .08, h: .09, strid: 1, al: .3 }],
+    giantwaterbug: ['물장군', 3, '개구리도 잡아먹어요', { t: 'flat', L: 1.25, c: '#6a5030', c2: '#4a3820', w: .25, h: .11, hemi: 1, grab: 1, al: 0, paddle: 1 }],
+    waterscorpion: ['장구애비', 2, '꼬리로 숨을 쉬어요', { t: 'flat', L: 1.05, c: '#5a4028', c2: '#4a3420', w: .15, h: .07, hemi: 1, grab: 1, siphon: .55, al: 0 }],
+    backswimmer: ['송장헤엄치게', 4, '누워서 헤엄쳐요', { t: 'flat', L: .8, c: '#8a9a8a', c2: '#c8d0c0', w: .2, h: .17, hemi: 1, paddle: 2, al: 0 }],
+    divingbeetle: ['물방개', 4, '공기 방울을 달고 잠수해요', { t: 'beetle', L: 1, c: '#1a2a1c', c2: '#1a2a1c', w: .29, h: .16, pt: 'edge', p: '#c8a03a', ro: .15, paddle: 1 }],
+    whirligig: ['물맴이', 5, '물 위에서 뱅글뱅글', { t: 'beetle', L: .75, c: '#161a20', c2: '#121418', w: .27, h: .18, gr: 1, ro: .1, me: .4, paddle: 1 }],
+    firefly: ['반딧불이', 3, '꽁무니에서 빛이 나요', { t: 'beetle', L: .85, c: '#1a1614', c2: '#d8501a', w: .16, h: .12, ro: .5, glow: '#c8ff3a' }],
+    mosquito: ['모기', 4, '암컷만 피를 빨아요', { t: 'hym', fly: 1, L: .75, c: '#3a2e24', c2: '#4a3a2c', st: '#e8e0d0', mosq: 1, aw: .08, long: 1 }],
+    cranefly: ['각다귀', 3, '큰 모기처럼 보이지만 안 물어요', { t: 'hym', fly: 1, L: .95, c: '#7a664a', c2: '#8a7450', st: '#6a563a', mosq: 2, aw: .07, long: 1 }],
+    horsefly: ['등에', 5, '눈에 무지개가 떠요', { t: 'hym', fly: 1, L: .9, c: '#4a4238', c2: '#6a5a44', st: '#3a3026', eye: '#1a9a6a', aw: .2 }],
+    housefly: ['집파리', 5, '맛을 발로 느껴요', { t: 'hym', fly: 1, L: .75, c: '#3a3c40', c2: '#5a5248', st: '#2a2622', eye: '#7a1e12', aw: .2, lines: 1 }],
+    greenbottle: ['금파리', 5, '초록빛으로 반짝여요', { t: 'hym', fly: 1, L: .75, c: '#1a9a4a', c2: '#1aa05a', st: '#14803a', eye: '#8a1e12', aw: .21, me: .8 }],
+  });
+  add(A, 'bugw', {
+    crab: ['꽃게', 4, '옆으로 걸어요', { t: 'crab', L: .85, c: '#4a7a6a', c2: '#3a6ab0', spk: 1, pad: 1 }],
+    fiddler: ['농게', 4, '한쪽 집게만 엄청 커요', { t: 'crab', L: .7, c: '#5a4a3a', c2: '#e8602a', one: 1, stalk: .22 }],
+    coconutcrab: ['야자집게', 3, '세계에서 가장 큰 육지 게 친척', { t: 'hermit', bare: 1, L: 1.35, c: '#5a3a5a', c2: '#a04a2a' }],
+    hermit: ['소라게', 2, '이사를 자주 다녀요', { t: 'hermit', L: 1, c: '#d8642a', c2: '#e88a4a', sh: '#d8b88a' }],
+    kingcrab: ['대게', 3, '다리가 아주 길어요', { t: 'crab', L: .8, c: '#c8602a', c2: '#d8703a', re: 1.5, rnd: 1, bump: 1 }],
+    lobster: ['바닷가재', 3, '한쪽은 가위, 한쪽은 망치', { t: 'shrimp', L: 1.4, c: '#1a3a6a', c2: '#c0481e', cl: 1.3 }],
+    crayfish: ['가재', 3, '놀라면 뒤로 헤엄쳐요', { t: 'shrimp', L: 1.1, c: '#8a2a1a', c2: '#a03a20', cl: 1 }],
+    shrimp: ['새우', 4, '등이 굽었어요', { t: 'shrimp', L: 1, c: '#f0a088', c2: '#f8c8b0', cl: 0, bent: 1 }],
+    mantisshrimp: ['갯가재', 4, '총알처럼 빠른 주먹', { t: 'shrimp', L: 1.2, c: '#1a9a6a', c2: '#e0601a', cl: 0, fist: 1, rain: 1 }],
+    horseshoe: ['투구게', 2, '4억 년 전 모습 그대로', { t: 'shield', L: 1.3, c: '#6a5a3a', c2: '#5a4a2e' }],
+    triops: ['투구새우', 3, '공룡 시대부터 살았어요', { t: 'shield', tri: 1, L: .95, c: '#8a7a4a', c2: '#a89060' }],
+    waterflea: ['물벼룩', 2, '몸속이 다 비쳐요', { t: 'daph', L: .7, c: '#d8c890', c2: '#7aa04a' }],
+    amphipod: ['옆새우', 4, '옆으로 누워 헤엄쳐요', { t: 'iso', L: .8, c: '#c8a070', c2: '#b88a58', w: .12, h: .22, al: .5, arch: 1 }],
+    seaslater: ['갯강구', 5, '바닷가 바위의 달리기 선수', { t: 'iso', L: .95, c: '#5a5a50', c2: '#7a7666', w: .2, h: .12, al: .75, uro: 1, lg: 1.3 }],
+    seaspider: ['바다거미', 2, '다리로 숨을 쉬어요', { t: 'spider', sea: 1, L: 1, c: '#e0a03a', c2: '#e0a03a', p: '#c07a2a', pt: 'none', re: 1.6, th: .9 }],
+    raftspider: ['물거미', 4, '물속에 공기 집을 지어요', { t: 'spider', L: .85, c: '#5a3a22', c2: '#4a4038', p: '#8a7a6a', pt: 'none', re: .85, fz: 1 }],
+    fishingspider: ['닷거미', 4, '물가에서 물고기를 잡아요', { t: 'spider', L: .95, c: '#5a4a34', c2: '#6a563c', p: '#e8dcc0', pt: 'lane', re: 1, th: 1.2, fz: 1 }],
+  });
+  // ===== 밤숲 =====
+  add(I, 'bugn', {
+    lunamoth: ['달나방', 3, '긴 꼬리가 달린 초록 달', { t: 'lep', moth: 1, L: .85, sp: 1.15, c: '#f4f0e4', tail: 2, w: { a: '#a8e0a8', b: '#8a4a5a', bw: .03, s: [[0, .5, .6, .05, '#f0e8b0', '#6a2a3a'], [1, .5, .55, .05, '#f0e8b0', '#6a2a3a']] } }],
+    atlasmoth: ['아틀라스나방', 3, '날개 끝이 뱀 머리 같아요', { t: 'lep', moth: 1, L: .9, sp: 1.45, c: '#a8481e', w: { a: '#b8582a', g: '#7a2e16', b: '#e0b070', bw: .06, band: ['#f4dcc0', .62, .05], s: [[0, .5, .5, .08, '#f4e8dc', '#2a120a'], [1, .5, .5, .08, '#f4e8dc', '#2a120a']] } }],
+    deathhead: ['박각시나방', 5, '등에 해골 무늬가 있어요', { t: 'lep', moth: 1, hawk: 1, L: 1, sp: 1, c: '#3a2e28', ab: '#d8a02a', w: { a: '#4a3a30', g: '#2a201c', b: '#2a1e18', bw: .06, band: ['#8a6a4a', .55, .05], ha: '#e0a02a' } }],
+    silkmoth: ['누에나방', 2, '날개가 있지만 못 날아요', { t: 'lep', moth: 1, L: .75, sp: .7, c: '#f4efe0', w: { a: '#f0ead8', b: '#d8ceb4', bw: .05, v: '#d8ceb4', band: ['#d8c8a8', .6, .03] } }],
+    tigermoth: ['불나방', 3, '빨간 속날개로 겁을 줘요', { t: 'lep', moth: 1, L: .85, sp: .95, c: '#5a2e1c', ab: '#d8401a', w: { a: '#4a2a1c', b: '#3a2014', bw: .04, net: '#f0e4cc', ha: '#e0481a', s: [[1, .4, .5, .11, '#14202a'], [1, .75, .4, .09, '#14202a']] } }],
+    cricket: ['귀뚜라미', 4, '가을밤에 노래해요', { t: 'hop', L: .9, c: '#2a1c14', c2: '#3a281c', al: 1.2, cerci: 1, low: 1 }],
+    camelcricket: ['꼽등이', 4, '등이 꼽추처럼 굽었어요', { t: 'hop', L: .95, c: '#8a6030', c2: '#4a3018', al: 1.8, hump: 1, now: 1 }],
+    molecricket: ['땅강아지', 3, '두더지 같은 앞발', { t: 'hop', L: 1, c: '#6a4a2e', c2: '#5a3e26', al: .5, mole: 1, low: 1, cerci: 1 }],
+    weta: ['자이언트웨타', 2, '세계에서 가장 무거운 곤충', { t: 'hop', L: 1.2, c: '#8a5a2c', c2: '#5a3818', al: 1.2, now: 1, spine: 1, ovi: 1 }],
+    icecrawler: ['갈루아벌레', 3, '추운 동굴을 좋아해요', { t: 'flat', L: .9, c: '#d0a868', c2: '#c09858', w: .1, h: .1, al: .5, cerci: .22 }],
+    cockroach: ['바퀴', 5, '3억 년을 살아남았어요', { t: 'flat', L: 1, c: '#7a3a16', c2: '#a0582a', w: .22, h: .12, al: 1.2, roach: 1, cerci: .12, ro: .2 }],
+    hissroach: ['마다가스카르휘파람바퀴', 3, '칙칙 소리를 내요', { t: 'flat', L: 1.15, c: '#3a1c10', c2: '#7a3a1a', w: .24, h: .17, al: .5, bands: 1, bump: 1, ro: .22 }],
+    earwig: ['집게벌레', 3, '꼬리에 집게가 있어요', { t: 'flat', L: 1, c: '#4a2614', c2: '#7a4420', w: .12, h: .1, al: .5, pinch: 1, ely: 1, ro: .25 }],
+    silverfish: ['좀', 4, '책을 갉아 먹어요', { t: 'flat', L: .9, c: '#a8b0b8', c2: '#c0c8d0', w: .17, h: .1, al: .7, tails: 3, taper: 1, me: .5, ro: .3 }],
+    bristletail: ['돌좀', 4, '가장 오래된 곤충 무리', { t: 'flat', L: .9, c: '#7a6a54', c2: '#9a8a70', w: .14, h: .17, al: .9, tails: 3, taper: 1, midt: 1 }],
+    springtail: ['톡토기', 4, '톡톡 튀어 다녀요', { t: 'flat', L: .6, c: '#6a7aa8', c2: '#8a9ac8', w: .15, h: .16, al: .3, furc: 1 }],
+    booklouse: ['다듬이벌레', 3, '오래된 책에 살아요', { t: 'flat', L: .65, c: '#c8b088', c2: '#d8c4a0', w: .16, h: .15, al: .8, big: 1 }],
+    louse: ['이', 1, '머리카락을 꼭 붙잡아요', { t: 'flat', L: .65, c: '#b8a080', c2: '#8a6a4a', w: .2, h: .09, al: .15, hook: 1 }],
+    bedbug: ['빈대', 2, '밤에만 나와요', { t: 'flat', L: .7, c: '#8a3216', c2: '#a04424', w: .32, h: .1, al: .3, bands: 1 }],
+    flea: ['벼룩', 5, '몸길이의 100배를 뛰어요', { t: 'hop', flea: 1, L: .7, c: '#6a2e14', c2: '#8a4422', now: 1 }],
+    fruitfly: ['초파리', 4, '과학자들의 단짝', { t: 'hym', fly: 1, L: .6, c: '#c8944a', c2: '#d8a85a', st: '#4a3018', eye: '#e01a10', aw: .2 }],
+    ghostmantis: ['유령사마귀', 3, '마른 나뭇잎 유령', { t: 'mantis', L: 1, c: '#4a3828', c2: '#3a2a1e', shield: 1, crown: 1 }],
+  });
+  add(A, 'bugn', {
+    huntsman: ['농발거미', 5, '집에서 바퀴를 잡아 줘요', { t: 'spider', L: 1, c: '#9a7a54', c2: '#a88660', p: '#5a4028', pt: 'chev', re: 1.2, th: 1.2, crab: 1, fz: 1 }],
+    wolfspider: ['늑대거미', 4, '새끼를 등에 업고 다녀요', { t: 'spider', L: .9, c: '#5a4632', c2: '#6a5238', p: '#2a1c12', pt: 'lane', re: .8, th: 1.3, fz: 1 }],
+    harvestman: ['장님거미', 3, '실처럼 긴 다리', { t: 'spider', harv: 1, L: .6, c: '#7a4a2a', c2: '#8a5a34', p: '#3a2414', pt: 'lane', re: 2.1, th: .5 }],
+    whipspider: ['채찍거미', 3, '긴 채찍 다리로 더듬어요', { t: 'spider', amb: 1, L: .95, c: '#3a2820', c2: '#4a342a', p: '#2a1c16', pt: 'band', re: 1.35, th: .9 }],
+    pillbug: ['공벌레', 2, '놀라면 공이 돼요', { t: 'iso', L: .8, c: '#4a5058', c2: '#5a626c', w: .24, h: .24, al: .25 }],
+    woodlouse: ['쥐며느리', 3, '땅에 사는 게 친척', { t: 'iso', L: .8, c: '#6a665c', c2: '#8a8474', w: .25, h: .13, al: .35, uro: .4 }],
+    giantisopod: ['바다대왕등각류', 2, '깊은 바다의 거대한 공벌레', { t: 'iso', L: 1.4, c: '#c8b8b0', c2: '#b8a49c', w: .24, h: .18, al: .55, eye: 1 }],
+  });
+  add(Y, 'bugn', {
+    centipede: ['왕지네', 4, '다리가 21쌍이에요', { t: 'myria', L: 1.9, n: 21, r: .05, c: '#1e3a34', c2: '#d8a02a', hd: '#c03a16', re: .15 }],
+    giantcentipede: ['아마존왕지네', 4, '세계에서 가장 큰 지네', { t: 'myria', L: 2.3, n: 22, r: .05, c: '#6a1e14', c2: '#e0b02a', hd: '#5a1810', re: .16 }],
+    stonecentipede: ['돌지네', 5, '돌 밑에 살아요', { t: 'myria', L: 1.1, n: 15, r: .06, c: '#8a4a1e', c2: '#b8702e', hd: '#7a3a16', re: .2 }],
+    soilcentipede: ['땅지네', 3, '다리가 백 개도 넘어요', { t: 'myria', L: 2, n: 40, r: .026, c: '#d89a3a', c2: '#e8b85a', hd: '#b8601e', re: .06 }],
+    bluecentipede: ['파란줄무늬지네', 4, '줄무늬가 화려해요', { t: 'myria', L: 1.8, n: 21, r: .05, c: '#e8c83a', c2: '#2a6ae0', hd: '#e0602a', re: .15, bd: '#141a24' }],
+    housecentipede: ['그리마', 5, '다리가 길고 아주 빨라요', { t: 'myria', L: 1.05, n: 15, r: .065, c: '#b8a07a', c2: '#c8b08a', hd: '#a08a64', re: .55, st: '#4a3a5a', al: 1.1, band: '#5a4a3a' }],
+    symphyla: ['애지네', 3, '눈이 없는 하얀 꼬마', { t: 'myria', L: .9, n: 12, r: .06, c: '#f0e8dc', c2: '#f4eee4', hd: '#e8dccc', re: .14, al: .4, cer: 1 }],
+    pauropod: ['소각류', 3, '1mm밖에 안 되는 다지류', { t: 'myria', L: .7, n: 9, r: .1, c: '#e8d8c0', c2: '#f0e4d0', hd: '#e0ccb0', re: .16, al: .25 }],
+  });
+  add(Y, 'bugf', {
+    millipede: ['노래기', 1, '다리가 수백 개예요', { t: 'myria', mil: 1, L: 1.7, n: 34, r: .05, c: '#3a1e16', c2: '#a0522a', hd: '#2a1610', re: .07 }],
+    giantmillipede: ['아프리카왕노래기', 1, '팔뚝만큼 길어요', { t: 'myria', mil: 1, L: 2.2, n: 40, r: .048, c: '#1c1614', c2: '#6a3a24', hd: '#141010', re: .065 }],
+    pinkdragon: ['분홍용노래기', 2, '눈부신 분홍색 용', { t: 'myria', mil: 1, dr: 1, L: 1.2, n: 18, r: .06, c: '#f0287a', c2: '#e86a9a', hd: '#d81a6a', re: .1 }],
+    pillmillipede: ['공노래기', 1, '동그랗게 말 수 있어요', { t: 'iso', L: 1, c: '#5a2e1a', c2: '#8a4a26', w: .26, h: .26, al: .15, many: 1 }],
+    firemillipede: ['불노래기', 2, '빨간 줄이 두 개', { t: 'myria', mil: 1, L: 1.6, n: 32, r: .05, c: '#14100e', c2: '#c8301a', hd: '#14100e', re: .07, line: '#e03a1a' }],
+    bristlymillipede: ['털노래기', 2, '솔처럼 털이 났어요', { t: 'myria', mil: 1, L: .8, n: 12, r: .1, c: '#a87a4a', c2: '#c89a64', hd: '#8a5e34', re: .1, br: '#f0e4cc' }],
+  });
+  return L;
+})();
+// 진짜 몸길이 (mm). 1cm 보다 작은 벌레는 눈에 보이게 1cm 로 키워요
+const BMM = (() => { const o = {}; `rhinobeetle 50 hercules 90 atlasbeetle 80 stag 55 goldstag 45 ladybug 8 ladybug28 7 flowerchafer 22 goliath 90 jewel 38 longhorn 95 rosalia 30 weevil 12 giraffeweevil 22 leafbeetle 8 monarch 30 swallowtail 30 morpho 35 birdwing 65 cabbage 20 peacockb 22 owlbutter 40 glasswing 20 honeybee 13 bumblebee 22 hornet 40 wasp 20 carpenterbee 24 orchidbee 14 hoverfly 11 mantis 75 orchidmantis 55 deadleafmantis 70 leafinsect 90 stickinsect 120 grasshopper 45 katydid 40 aphid 3 stinkbug 15 treehopper 8 lanternbug 17 cicada 35 lacewing 14 snakefly 15 scorpionfly 17 sawfly 11 thrips 1.5 twistwing 3 silkworm 70 swallowcat 45 monarchcat 45 gardenspider 22 joro 25 jumpspider 8 peacockspider 5 crabspider 8 spidermite .5 velvetmite 4 dungbeetle 18 scarab 30 fogbeetle 20 bombardier 13 tigerbeetle 18 groundbeetle 30 violinbeetle 90 clickbeetle 22 ant 8 fireant 5 leafcutter 11 armyant 12 bulletant 25 honeypot 14 termite 7 velvetant 18 spiderwasp 45 locust 55 robberfly 26 antlion 40 antlionlarva 12 kissingbug 25 webspinner 10 heelwalker 20 zoraptera 3 emperorscorpion 110 deathstalker 60 bluescorpion 90 tarantula 60 bluetarantula 50 goliathspider 110 trapdoor 25 camelspider 50 blackwidow 12 vinegaroon 55 pseudoscorpion 4 tick 4 dragonfly 42 emperordragon 75 damselfly 35 demoiselle 50 mayfly 15 stonefly 22 caddisfly 18 dobsonfly 60 waterstrider 14 giantwaterbug 65 waterscorpion 35 backswimmer 13 divingbeetle 38 whirligig 7 firefly 9 mosquito 6 cranefly 22 horsefly 23 housefly 7 greenbottle 10 crab 130 fiddler 30 coconutcrab 380 hermit 70 kingcrab 130 lobster 450 crayfish 100 shrimp 120 mantisshrimp 160 horseshoe 450 triops 45 waterflea 2 amphipod 12 seaslater 35 seaspider 25 raftspider 12 fishingspider 24 lunamoth 30 atlasmoth 45 deathhead 55 silkmoth 20 tigermoth 28 cricket 20 camelcricket 22 molecricket 32 weta 85 icecrawler 20 cockroach 35 hissroach 65 earwig 20 silverfish 11 bristletail 12 springtail 2 booklouse 1.5 louse 3 bedbug 5 flea 3 fruitfly 3 ghostmantis 48 huntsman 28 wolfspider 20 harvestman 7 whipspider 45 pillbug 14 woodlouse 13 giantisopod 330 centipede 130 giantcentipede 300 stonecentipede 30 soilcentipede 50 bluecentipede 150 housecentipede 30 symphyla 6 pauropod 1 millipede 60 giantmillipede 300 pinkdragon 30 pillmillipede 40 firemillipede 150 bristlymillipede 3`.replace(/(\S+) (\S+)/g, (_, k, v) => o[k] = +v); return o; })(), BMIN = 10;
+const bugLen = k => { const m = BMM[k]; return m >= 10 ? +(m / 10).toFixed(1) + 'cm' : m + 'mm'; };
+for (const k in BUGS) { if (ZOO[k] || !BMM[k]) console.error('벌레 이름이나 크기가 이상해요', k); ZOO[k] = BUGS[k]; const o = BUGS[k][5]; o.L = Math.max(BMIN, BMM[k]) / 1000; SIZES[k] = [o.L, o.L * .4, o.L * .5]; }
+// 스킬: 곤충은 날개, 거미는 거미줄, 전갈은 꼬리, 게는 집게, 지네는 발
+Object.assign(SKILL, { insect: ['🦋', '날개 회오리', '#ffe07a'], arth: ['🕸️', '끈적 거미줄', '#f0f4ff'], myria: ['🦶', '백 개의 발 쿵쿵', '#ff9a5a'] });
+const SKB = { scorp: ['🦂', '꼬리 번쩍', '#c87aff'], crab: ['🦀', '집게 딱딱', '#ff7a5a'], hermit: ['🦀', '집게 딱딱', '#ff7a5a'], shrimp: ['🦐', '집게 물대포', '#6ad8ff'], iso: ['🪨', '데굴데굴 박치기', '#b8c8d8'], shield: ['🛡️', '투구 박치기', '#e8d08a'], daph: ['💧', '물방울 톡', '#6ad8ff'], cater: ['🌈', '뿔 냄새 폭탄', '#ffb03a'] };
+const skOf = k => BUGS[k] && SKB[BUGS[k][5].t] || SKILL[ZOO[k][1]];
