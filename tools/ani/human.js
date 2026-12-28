@@ -49,4 +49,5 @@ out.guest1 = () => man('guest1', { top: stripe('#e8e4da', '#2a4a8a'), pan: '#2f4
 out.guest2 = () => man('guest2', { f: 1, top: '#f0c64a', pan: '#e8dccb', skirt: '#4a8a7a', short: 1, shoe: '#d9d2c6', skin: '#f0c6a6', hair: '#5a2f1a', hs: 'long' });
 out.guest3 = () => man('guest3', { top: '#7a5a8a', pan: '#5a544c', shoe: '#3a2a1e', skin: '#dba888', hair: '#d9d6d0', eye: '#4a5a6a', g: 1.08, sc: .96, brim: 1, hat: '#d9c9a4' });
 out.guest4 = () => man('guest4', { top: '#e8582c', pan: '#2a5a9a', short: 1, slv: 'short', shoe: '#f0f0ec', skin: '#c98a62', hair: '#17100d', sc: .74, hat: '#2a9ad0', logo: '#ffffff' });
+Object.defineProperty(out, 'H', { value: { man } });
 module.exports = out;

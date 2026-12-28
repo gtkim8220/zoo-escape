@@ -59,4 +59,5 @@ out.cassowary = () => bird('cassowary', { sc: 1.16, br: 7, ll: 15, nl: 13, hr: 2
 out.kiwi = () => bird('kiwi', { sc: .46, br: 6, ll: 5, nl: 3.4, hr: 2.5, nt: 2.4, hx: 3, fur: 2.6, c: '#6a4c32', w: '#6a4c32', wt: '#5a3f2a', tl: .1, tn: 1, bk: { l: 8, w: .5, h: .5, c: '#e6d6b8' }, lc: '#b99a7c', lt: .75, toe: 3 });
 out.puffin = () => bird('puffin', { sc: .42, br: 5.2, ll: 3.4, nl: 5.4, hr: 3, nt: 2.6, hx: .8, c: '#1b1a1f', be: '#fbfaf5', nc: '#1b1a1f', hc: '#f4f2ec', w: '#1f1e23', tl: 3, bk: { big: 1, l: 3.2, w: .7, h: 1.9, c: '#4a6a8a', c2: '#e8501c', t: .3 }, lc: '#f0702a', web: 1, lt: .6 });
 Object.defineProperty(out, '_X', { value: { bird, bleg: typeof bleg === 'undefined' ? 0 : bleg, parrot: typeof parrot === 'undefined' ? 0 : parrot } });
+Object.defineProperty(out, 'H', { value: { bird, raptor, fe } });
 module.exports = out;

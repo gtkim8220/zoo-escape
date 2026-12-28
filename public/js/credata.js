@@ -1,6 +1,12 @@
 // 제작기 이름 사전. 한 줄: 본뜰 모형: 이름,색1,색2,크기,꾸밈 ; …   (- 는 그대로)
 // 꾸밈: w 몸통 l 다리 h 머리 k 목 t 꼬리 e 귀 (배수), p 무늬(0 없음 1 호랑이 2 얼룩말 3 기린 4 점 5 매화), H 뿔 W 깃털 날개 B 박쥐 날개 T 앞으로 난 긴 엄니
 const CREA = `
+frog:개구리,-,-,1;북방산개구리,9a6a3c,f0dcc0,1;옴개구리,6a6450,d8d0b0,.9;금개구리,8cb82c,f4d048,1.05;아기 개구리,6c8c3c,f0ecd0,.45,h1.2
+treefrog:화이트청개구리,68b89c,e8f4ec,1.4,w1.2;노란 청개구리,f0d030,fff8d0,1;하늘청개구리,48a8e8,f0f8fc,1
+redeye:유리개구리,a8dc78,f0fce0,.8
+dartfrog:황금독화살개구리,f8b81c,fcd850,1;딸기독화살개구리,e02c1c,2c50b8,.8;초록독화살개구리,24b878,1c1c20,1.05
+bullfrog:골리앗개구리,5c6440,e8dc98,1.6;아프리카황소개구리,5a6c30,f0d860,1.15,w1.15;뿔개구리,8ca83c,f0dcb0,.7,w1.3
+toad:황금두꺼비,f89818,ffc048,.7;사탕수수두꺼비,9c7848,ecd8a8,1.35;맹꽁이,6c6048,e8dcb8,.65,w1.25;무당개구리,3c9c4c,f0401c,.65
 lion:바바리사자,7a4a22,2a160c,1.1;백사자,f2e8d6,fffaf0,1;아시아사자,b08850,6a4a28,.92;검은사자,2a2624,141210,1
 lioness:새끼 사자,d8a860,f4e4c4,.42,h1.3 l.8 p4;하얀 암사자,f4ecdc,ffffff,1
 tiger:벵골호랑이,d87a24,fff2de,1;시베리아호랑이,d89450,fff6ea,1.15,w1.1;아무르호랑이,d89450,fff6ea,1.15,w1.1;한국호랑이,cf7a2c,fff4e2,1.08;수마트라호랑이,c0601a,f0dcc0,.82;황금호랑이,e8b468,fff4dc,1;새끼 호랑이,e0903a,fff2de,.4,h1.3 l.8
@@ -15,7 +21,7 @@ wolf:회색늑대,8a8a88,e4e2de,1;북극늑대,f2f0ea,ffffff,1.02;검은늑대,1
 husky:시베리안허스키,5c6470,ffffff,1;말라뮤트,4a4a50,ffffff,1.15,w1.15;사모예드,fbfaf6,ffffff,.9,w1.25 e.85;풍산개,f8f4ea,ffffff,.9
 shiba:진돗개,e0bc84,fff4e2,1.05;백구,f8f4ec,ffffff,1.05;황구,d89c50,fff0da,1.05;흑구,1c1a1c,3a3634,1.05;재구,7c7a74,d8d4cc,1.05;검은시바,1c1818,e4c49c,1;웰시코기,d88c40,ffffff,.72,l.5 e1.3 w1.15;포메라니안,e8a454,fff0d8,.42,w1.35 h1.15 l.75;아키타,c8804a,fff4e8,1.2,w1.12;차우차우,b8642c,d88c50,1,w1.5 h1.2 e.7
 jackal:도베르만,1c1618,8a4a20,1.02,l1.15 w.95 e1.1;치와와,d0a068,fff0dc,.36,h1.35 e1.45 l.95;딩고,cc8c48,fff0dc,1;승냥이,b05428,f8e4d0,.95;검은등자칼,b0743c,2c2622,1;핀셔,241816,8c4c20,.5,e1.2 l1.1;배고픈 들개,8c7658,c4b498,.95
-fox:붉은여우,d0581e,ffffff,1;은여우,3a3e46,dfe4ea,1;검은여우,1a1a1e,3c3c44,1;회색여우,8c8c8c,c8743c,.85;티베트여우,b8a07c,8c8c88,.85,h1.3 e.7;갈기늑대,c85c24,1c1410,1.35,l1.75 e1.2;구미호,fff6ee,ffd8d0,1.1,t2.1;파란여우,4a78c8,e4f0ff,1
+fox:붉은여우,d0581e,ffffff,1;은여우,3a3e46,dfe4ea,1;검은여우,1a1a1e,3c3c44,1;회색여우,8c8c8c,c8743c,.85;티베트여우,b8a07c,8c8c88,.85,h1.3 e.7;갈기늑대,c85c24,1c1410,1.35,l1.75 e1.2;파란여우,4a78c8,e4f0ff,1
 fennec:분홍 사막여우,f4b8c4,fff0f4,1;하얀 사막여우,fbf6ec,ffffff,1
 hyena:줄무늬하이에나,b4a488,e8dcc8,.9,p2;갈색하이에나,5a4030,c8b08c,.92,p0
 bear:그리즐리곰,7a5030,a87c50,1.05;회색곰,7c6c5c,a89884,1.05;코디악곰,6a4424,8c6038,1.28,w1.1;새끼 곰,8a5c34,b88c5c,.4,h1.3 l.85;황금곰,d8a044,f4d48c,1
@@ -29,7 +35,7 @@ badger:벌꿀오소리,1a1a1c,e8e8e6,.95;라텔,1a1a1c,e8e8e6,.95;태즈메이�
 skunk:점박이스컹크,1a1a1c,ffffff,.8,p4;갈색 스컹크,6a4630,fff4e4,1
 zebra:그레비얼룩말,f8f6f0,ffffff,1.1,e1.3;산얼룩말,f4eee2,ffffff,.95;분홍 얼룩말,f8b8cc,ffffff,1
 horse:흑마,18161a,28242a,1;갈색말,6e3c1c,2a1810,1;아라비안말,9a5a2c,2c1a10,.95,w.92 k1.08;팔로미노,dcac5c,fff4dc,1;조랑말,9c6c40,f0dcb8,.6,l.8 w1.15 h1.15;제주마,8a5a34,3a2416,.75,l.88;셔틀랜드포니,5a3a24,e8d4b0,.52,l.72 w1.2 h1.2;클라이즈데일,6a3a1c,ffffff,1.22,w1.2;회색말,8e9298,d4d8dc,1;파란말,2c64b8,cfe4ff,1;노새,6a4c34,d8c4a8,.92,e1.6
-whitehorse:유니콘,fffdf8,f4c8e8,1,H;페가수스,ffffff,f0f4ff,1,W;알리콘,fff0fa,d8b8ff,1,H W;검은 유니콘,1c1824,7a3ad0,1,H;아팔루사,f4ece0,ffffff,1,p4;점박이말,fbf7f0,ffffff,1,p4;무지개 유니콘,ffc4e0,8ad8ff,1,H
+whitehorse:아팔루사,f4ece0,ffffff,1,p4;점박이말,fbf7f0,ffffff,1,p4
 donkey:하얀 당나귀,f0ece4,ffffff,1;갈색 당나귀,7c5a40,ecdcc8,1;미니당나귀,8c8480,f0ece6,.65
 okapi:새끼 오카피,5a3020,f4ece0,.5,h1.2
 deer:꽃사슴,b8642c,fff2de,.8;백사슴,f8f4ec,ffffff,1;하얀 사슴,f8f4ec,ffffff,1;붉은사슴,9a4e28,e8ccac,1.1;노루,a87c54,f4e8d8,.65;다마사슴,b87c48,fff4e4,.85
@@ -86,7 +92,7 @@ goldmonkey:파란 황금원숭이,3c78c8,cfe4ff,1
 croc:나일악어,5a6440,d0c890,1;바다악어,4a5440,c8c49c,1.2;난쟁이악어,2c2c24,5a5440,.5;흰악어,f4f0e4,fffaf0,1;가비알,6a6c4c,ccc8a0,1.1,w.8
 alligator:하얀 앨리게이터,f8f4e8,ffffff,1;양쯔강악어,3c4434,b8b48c,.55;카이만악어,5c5c3c,c4bc88,.6
 tortoise:갈라파고스거북,4c4438,8a7c64,1.25;별거북,2c241c,e8c860,.4;표범무늬거북,c8a860,3c2c1c,.6;알다브라코끼리거북,5a5248,7a6e5e,1.2;반려거북,6a7a30,c8b850,.3;남생이,4a4024,c8b04c,.35;자라,6a6a4c,c8c49c,.45,k1.3;붉은귀거북,3c5c28,d84c30,.35;황금거북,e8b430,f8e08c,1
-iguana:초록이구아나,4cac34,b8e07c,1;파란이구아나,3c88b8,a8dcf0,1;턱수염도마뱀,d0a058,f4dca8,.48,w1.25 t.8;바다이구아나,2c2c2e,5a4a48,1;붉은이구아나,c0482c,f0a078,1;바실리스크도마뱀,3cb850,a8f0a8,.6,l1.15;날도마뱀,8c7c54,e8b040,.35,B;드래곤,b02c20,e8b04c,1.7,B H;용,2c8c5c,f0d070,1.7,B H;파란 드래곤,2c5cc0,a0dcff,1.7,B H;검은 드래곤,1c1a24,8a2cc0,1.8,B H;아기 드래곤,6cc84c,f8f0a0,.6,B H h1.3
+iguana:초록이구아나,4cac34,b8e07c,1;파란이구아나,3c88b8,a8dcf0,1;턱수염도마뱀,d0a058,f4dca8,.48,w1.25 t.8;바다이구아나,2c2c2e,5a4a48,1;붉은이구아나,c0482c,f0a078,1;바실리스크도마뱀,3cb850,a8f0a8,.6,l1.15;날도마뱀,8c7c54,e8b040,.35,B
 komodo:왕도마뱀,5a5a48,c8bc84,.8;나일왕도마뱀,3c4038,d8c860,.8;도마뱀,8c7448,d8c89c,.14,h1.1;장지뱀,7c6840,e0d4a4,.1,t1.3;푸른혀도마뱀,b09870,e4d4b0,.3,l.5 w1.25;스킹크,8c6c48,d8bc88,.16,l.55;가시도마뱀,d08c3c,f0d8a0,.16,w1.35
 frill:하얀 목도리도마뱀,f4f0e4,ffffff,1;붉은 목도리도마뱀,b8442c,f0a860,1
 chameleon:팬서카멜레온,1cb0a0,e84c3c,1;베일드카멜레온,5cb83c,f0d848,1.05;파란 카멜레온,2c7ce0,a8f0f0,1;분홍 카멜레온,f078b0,ffe0f0,1;잭슨카멜레온,58a830,c8e070,.85,H;피그미카멜레온,8c7050,c8ac84,.4
@@ -98,7 +104,7 @@ flamingo:쿠바홍학,f05c3c,2a1c1c,1;칠레홍학,f8a8a0,1c1c1c,.95;흰홍학,f
 ostrich:레아,8c8274,e4dccc,.75;하얀 타조,f4f0ea,ffffff,1;아기 타조,d0a870,f4e4c4,.35,h1.3
 emu:아기 에뮤,c8a468,f8ecc8,.35,p2 h1.3
 cassowary:난쟁이화식조,1c1c24,2c58c8,.75
-peacock:흰공작,ffffff,ffffff,1;초록공작,2ca04c,1c6c8c,1.05;보라 공작,7c3cc8,e0b0ff,1;불사조,f05014,ffd030,1;봉황,e83c28,f8c830,1;주작,d8241c,ff9c2c,1;꿩,a0441c,1c7c4c,.62;금계,e8a81c,d02c1c,.6
+peacock:흰공작,ffffff,ffffff,1;초록공작,2ca04c,1c6c8c,1.05;보라 공작,7c3cc8,e0b0ff,1;꿩,a0441c,1c7c4c,.62;금계,e8a81c,d02c1c,.6
 crane:시베리아흰두루미,ffffff,ffffff,1;재두루미,8c949c,ffffff,1;쇠재두루미,8c98a8,1c1e24,.72;관두루미,7c8490,f0c040,.92
 stork:검은황새,1c2024,ffffff,.98;마라부황새,4c5460,ffffff,1.15,w1.1
 heron:백로,ffffff,ffffff,.85;쇠백로,ffffff,ffffff,.6;대백로,ffffff,ffffff,1;해오라기,3c4c64,ffffff,.55,k.6 w1.15;왜가리 왕,7c8ca0,ffffff,1.15;덤불해오라기,c89848,f4e4c0,.4,k.7
@@ -114,7 +120,7 @@ redmacaw:앵무새,2cb040,f8e040,.8;초록앵무,2cb040,f8e040,.6;홍금강앵�
 bluemacaw:히아신스마코앵무,1c3cc8,f8d020,1.1;스픽스마코앵무,5c94d0,b0d0f0,.7
 cockatoo:왕관앵무,c4c4c0,f8e060,.45;분홍코카투,f08c9c,a8a8b0,.7;검은야자앵무,24262c,c82c2c,1.1;검은코카투,24262c,c82c2c,1.1
 toucan:토코투칸,16161a,ffffff,1;초록투칸,2ca04c,f0d030,.6;코뿔새,1c1c20,ffffff,1.4
-eagle:검독수리,4a3020,b08040,1;참수리,2a2220,ffffff,1.1;하피독수리,5a6068,f0f0f0,1.12;물수리,4c3c30,ffffff,.75;그리핀,b8803c,f8ecd4,1.8
+eagle:검독수리,4a3020,b08040,1;참수리,2a2220,ffffff,1.1;하피독수리,5a6068,f0f0f0,1.12;물수리,4c3c30,ffffff,.75
 falcon:송골매,4a5868,f8f0e4,1;황조롱이,b0602c,f4dcb4,.7;참매,6a7480,f4f4f2,1.15;흰매,ffffff,ffffff,1.1;보라매,7c5838,f4e4cc,1.1;솔개,6a4428,b08858,1.2;말똥가리,8a6440,f0dcbc,1.1
 vulture:콘도르,1c1c20,ffffff,1.15;안데스콘도르,1c1c20,ffffff,1.2;대머리독수리,3c2c24,a88c78,1.05;흰수염수리,3c3a3c,f0a858,1.05
 eagleowl:부엉이,8c6c44,e8d0a0,.9;올빼미,8a7458,e8dcc4,.75;칡부엉이,9c7440,ecd4a4,.62;소쩍새,8a7864,d8ccb8,.33,h1.15;금눈쇠올빼미,7c5c40,f0e4cc,.34,h1.2;회색올빼미,8c9094,dcdee0,1
@@ -132,7 +138,7 @@ hammer:하얀 귀상어,f4f8fa,ffffff,1
 whaleshark:아기 고래상어,3c5c80,ffffff,.4
 turtle:푸른바다거북,4c7c4c,e8e0b0,1;장수거북,1c242c,8c98a0,1.4;붉은바다거북,a85c30,f4dca4,1;매부리바다거북,b07c30,f8e4a8,.75;아기 바다거북,3c4c54,a8b4b8,.25;올리브바다거북,6c7448,dcd8a8,.72
 sealion:물개,3c2c24,8a6c54,.9
-octopus:파란고리문어,f0c84c,2c6cf0,.35;대왕문어,b8402c,f4b0a0,1.5;주꾸미,b08c74,f0dccc,.35;낙지,b4988c,f0e0d8,.45;크라켄,5c1c2c,e06c6c,2;흰 문어,faf4f0,ffffff,1;보라 문어,8c3cb8,f0c8ff,1;덤보문어,f8a89c,ffe4dc,.4
+octopus:파란고리문어,f0c84c,2c6cf0,.35;대왕문어,b8402c,f4b0a0,1.5;주꾸미,b08c74,f0dccc,.35;낙지,b4988c,f0e0d8,.45;흰 문어,faf4f0,ffffff,1;보라 문어,8c3cb8,f0c8ff,1;덤보문어,f8a89c,ffe4dc,.4
 clown:검은흰동가리,1c1a1c,ffffff,1;분홍흰동가리,f09c84,ffffff,1;주황 물고기,f87c18,ffffff,1;토마토크라운피시,d83c18,ffffff,1.05
 tang:노란탱,fbe41c,fff8a0,1;보라탱,7034c0,f8d820,1;하얀탱,f4f8fc,2c3440,1;블루길,3c6c8c,f0a850,.95
 butter:구피,f07c30,3c78f0,.4;디스커스,e84c24,38c0e0,.95;베타,2c3cd0,e83050,.45;쏘가리,c8a040,3c2c18,1.1
@@ -227,6 +233,84 @@ stinkbug:초록노린재,4cb03c,6cc858,-,15;빨간노린재,d8301c,b02414,-,13;�
 millipede:노래기,3c2c24,6c4c38,5c3c2c,45;아프리카왕노래기,241a18,34241e,8c4c30,230;분홍용노래기,f0449c,f88cc4,f0449c,30;파란노래기,2c60c0,5890e0,2c60c0,60
 woodlouse:공벌레,4c5058,6c7078,-,14;쥐며느리,7c7c78,9c9c94,-,14;주황공벌레,f08430,f8a860,-,14;파란공벌레,3870d8,5c98f0,-,14
 silkworm:애벌레,a0d860,70a840,-,40;배추흰나비 애벌레,70c050,4c9034,-,28;송충이,7c5c3c,4c3420,-,60;파란애벌레,4c98f0,2c60c0,-,40;분홍애벌레,f8a0c0,f070a0,-,40`;
+// 신화와 전설 속 동물들 (제작기에서 '신화' 로 찾으면 모두 나와요)
+const MYSEA = new Set(['hippocampus', 'capricorn', 'mermaid', 'leviathan', 'nessie']);
+const MYEA = new Set(['yong', 'imugi', 'bonghwang', 'samjoko', 'gumiho', 'nekomata', 'haetae', 'girin', 'hyunmu', 'bulgasari', 'nue', 'injomyeon']), MYEN = new Set('야마타노오로치 칼리야 나가왕 주작 금시조 가릉빈가 천마 나라심하 삽살개신 금돼지 카마데누 난디 우마왕 손오공 하누만 아이라바타 가네샤의코끼리 가루다 붕새 닭용 달토끼 분부쿠너구리 업구렁이 아난타셰샤 하얀뱀신 나가 갓파개구리 삼족두꺼비 달두꺼비 아코로카무이 나마즈 용궁거북 곤 신지께 바쿠나와 마카라 천지괴물 마카라악어 예티'.split(' '));
+const CREM = `
+wdragon:파란 드래곤,2c5cc0,a0dcff,1;검은 드래곤,24222c,8a5cc0,1.15;초록 드래곤,2c8c3c,e8e090,1;황금 드래곤,e8b030,fff0b0,1.1;하얀 드래곤,f0f4f8,c8e0f0,1.05;얼음 드래곤,8cd0f0,f0fcff,1;아기 드래곤,6cc84c,f8f0a0,.35,h1.3;니드호그,2a2030,6a3c50,1.35;라돈,7c5c28,e8c860,1.2;피톤,3c6430,c8c078,1.2;웨일스의 붉은 용,d8241c,f8b040,1;성 게오르기우스의 용,4c7438,d8c890,.8;타라스크,6c5428,c88c40,.9;즈메이,8c2c20,e0a050,1.2;에흐트나,3c5c50,c0a878,1
+imugi:하얀 이무기,f4f4ec,e0e4d0,1;검은 이무기,20222a,6c7078,1.1;누런 이무기,b08c3c,f0dca0,1;꽝철이,8c3420,e89850,1.05
+fafnir:황금 파프니르,d8a430,f8e8a0,1;검은 파프니르,26262a,6c6460,1.1
+wyvern:붉은 와이번,b83420,f0c080,1;파란 와이번,3c6cb0,c0dcf0,1;검은 와이번,24242a,6c5c70,1.1;독 와이번,7c3ca0,b8e060,1;린드부름,5c7040,d8d0a0,1.1;펠루다,5c8c3c,c8d080,.8;저지데블,3c2c28,7c5c4c,.5
+hydra:레르나의 히드라,3c6c40,c8c880,1.15;불 히드라,c84020,f8c050,1;독 히드라,6c3c9c,b0e060,1;야마타노오로치,7c2c28,e0b060,1.6;칼리야,1c2c5c,8ca0d0,1.2;나가 왕,2c7c50,f0d060,1;무슈마흐,7c6030,d8b870,1.1
+yong:청룡,2470c8,d0e8f8,1.1;황룡,e8b020,fff0b0,1.2;흑룡,24242e,9090a0,1.1;백룡,f4f4f0,d8e4ec,1.1;적룡,d03020,f8c868,1.1;강철이,6c3420,e87030,1;응룡,d8982c,f8e8a8,1.1,W;규룡,3c9c80,e0ecc0,.8;아기 용,60c890,f8f0b0,.35,h1.3;여의주 용,1ca898,f8d860,1.15;촉룡,b02818,f0a050,1.3;용왕,1c5c9c,f0d060,1.4;류진,2c6c9c,c0e8e0,1.3
+phoenix:주작,d8141c,ff8c2c,1.05;파란 불사조,2c6ce8,90e0ff,1;피닉스,f07018,ffe070,1;불새,f04810,ffc030,1.05;시무르그,c87c2c,8c3c90,1.5;금시조,f0b828,fff0a0,1.3;베누,6c8cb0,f0f0e8,.9;얼음 불사조,a0e0f8,ffffff,1;카라드리우스,ffffff,f4f4f0,.6;후마,4cb0a0,f8d070,.8
+bonghwang:하얀 봉황,ffffff,f8e8c0,1;난새,2c8cb0,d0f0e0,1;금봉황,f0b828,fff0b0,1.05;비익조,38a868,f0d060,.7;청조,3c8ce0,c0e8f8,.6
+samjoko:후긴과 무닌,1c1c24,2c2c38,.8;텐구 까마귀,2c1c20,a02c20,1;하얀 삼족오,f4f4f0,e8d8a0,1;야타가라스,18181c,302c38,1.1
+griffin:하얀 그리핀,f8f4ec,e0d0b0,1;검은 그리핀,2c2828,5c5048,1.05;황금 그리핀,e8b440,fff0c8,1.05;아기 그리핀,c8a068,f8ecd8,.4,h1.25;오피니쿠스,b87c40,f0dcb0,1;심해 그리핀,4c7c98,d8e8f0,1
+hippogriff:하얀 히포그리프,f4f0e8,e0dcd8,1;은빛 히포그리프,9ca4b0,e0e4ec,1;검은 히포그리프,2c2a2c,5c5450,1
+cerberus:하얀 케르베로스,f0ece4,d8d0c8,1;붉은 케르베로스,8c2c1c,e08040,1.05;오르트로스,4c3828,a07850,.85;아기 케르베로스,302824,a06838,.35,h1.3;가름,5c1c18,a04c38,1.1
+gumiho:은빛 구미호,c8d0dc,ffffff,1;붉은 구미호,d85c20,fff0e0,1;검은 구미호,28242c,6c5c80,1;황금 구미호,f0b840,fff4d0,1.05;타마모노마에,f8e0a8,ffffff,1.05;푸른 불꽃 구미호,6090e0,e0f4ff,1
+nekomata:하얀 네코마타,f8f4f0,f0dcd8,1;검은 네코마타,24222a,5c5068,1;바케네코,b88c5c,f0e0c8,.9;케트시,1c1c22,ffffff,1.3;묘두사,6c6c70,c8c8cc,1
+sleipnir:검은 슬레이프니르,24242a,5c5c68,1;하얀 슬레이프니르,f8f8f8,e0e4ec,1
+manticore:검은 만티코어,2c2224,6c3c34,1;하얀 만티코어,ece4d8,ffffff,1;푸른 만티코어,3c5890,a8c0e0,1
+chimera:불 키메라,c84c20,f8c060,1.05;검은 키메라,302a2c,7c6458,1;하얀 키메라,f0e8dc,ffffff,1
+sphinx:하얀 스핑크스,f0e8d8,ffffff,1;그리스 스핑크스,c89c68,f0dcc0,.9,W;돌 스핑크스,a89c84,c8bca0,1.6;안드로스핑크스,d8a850,f0d890,1.3
+nue:검은 누에,2c2830,6c6070,1;하얀 누에,f0ece8,ffffff,1
+ammit:푸른 암무트,3c6c7c,c0d8d0,1
+haetae:황금 해태,e8b030,fff0b8,1;붉은 해태,c83c28,f8d090,1;하얀 해태,f4f0e8,e0d0b0,1;비휴,d0a038,f8ecc0,.95,W;백택,f4f4f8,d0e0f0,1;산예,b87830,f0dca0,1;천록,48a070,e8ecc0,1,W;해치,2c7c98,f0d890,1;사자개,d06030,f8e0a0,.8;코마이누,8c9088,c8ccc0,.9;시사,c86838,f0c088,.7;도철,4c3440,a07870,1.1;혼돈,7c3c34,c88c78,1.2;궁기,a87430,e8d0a0,1.1,W;도올,6c5038,c0a080,1.1
+girin:하얀 기린,f8f4e8,e0ecf0,1;푸른 기린,3c90c0,e0f4f8,1;붉은 기린,d04c28,f8dca0,1;검은 기린,2c2c38,8080a0,1;용마,4c9c90,f0e8c0,1.15
+hyunmu:황금 현무,c89c30,f0e0a0,1;하얀 현무,e8ece8,c8d8d8,1;신구,5c7c50,d8d0a0,.8;아스피도켈론,4c5c48,a8a078,2;쿠르마,6c7c3c,d0c890,1.8;아쿠파라,5c6c78,b0b8b8,2
+bulgasari:황금 불가사리,c89830,f0dca0,1;꿈 먹는 맥,585460,f0ece8,.8;바쿠,3c3c48,d8d0c8,.8
+lamassu:검은 라마수,3c3430,8c7c6c,1;하얀 라마수,f4ece0,ffffff,1;셰두,a07848,e0c898,1.1
+centaur:하얀 켄타우로스,f4f0e8,f0d0b0,1;검은 켄타우로스,2c2420,a87850,1;케이론,8c5c34,e0b890,1.1
+minotaur:하얀 미노타우로스,f0e8dc,e0d0c0,1;붉은 미노타우로스,983c24,d89070,1.05;검은 미노타우로스,2c2826,6c5c54,1.1;왕 미노타우로스,5c4430,b89878,1.2
+harpy:세이렌,4c80a8,f0d8c0,1;하얀 하르피이아,f8f4f0,f0dcc8,1;켈라이노,2c2428,c8a088,1.05;가릉빈가,d89830,f8e0c8,1;알코노스트,8c5cb0,f0dcd0,1;시린,3c9880,f0dcc8,1
+injomyeon:천추,e8c060,f8ecd8,1;만세,d86048,f8ecd8,1
+anzu:하얀 안주,f0ece4,ffffff,1;임두구드,3c3028,a88858,1.1
+cockatrice:붉은 코카트리스,c03c20,f0b060,1;검은 코카트리스,282428,6c4c5c,1;보라 코카트리스,7c3c98,c8d868,1
+jackalope:하얀 잭칼로프,f8f8f8,ffffff,1;볼퍼팅거,9c7048,f0e0c8,1,W;알미라지,f0c838,fff4c8,1,H e.8
+quetzal:쿠쿨칸,e0502c,48c090,1;무지개뱀,e8509c,50c8e8,1.3;하얀 케찰코아틀,f4f8f0,80e0c0,1;아이다 웨도,48c878,f0e060,1.1
+basilisk:하얀 바실리스크,f0f0e8,d8e0c8,1;검은 바실리스크,242428,6c6c58,1.3;붉은 바실리스크,b03420,f0b868,1
+hippocampus:황금 히포캄푸스,e8b840,fff4d0,1;켈피,2c4c44,6ca090,1;분홍 히포캄푸스,f098c0,f8e0f0,1;에크 우슈카,38404c,7c8c98,1.05
+capricorn:황금 카프리코른,e0b040,f8ecc8,1;아이기판,8c6c48,c0d8c0,1;수후르마시,4c7ca0,d8e8e8,1
+mermaid:분홍 인어,f080b0,ffd8e8,1;보라 인어,8c50d0,e0c8f8,1;황금 인어,f0b830,fff0c0,1;멜뤼진,3c9c60,d0f0c8,1;신지께,48b8d0,f0f8ff,1;로렐라이,3c70c0,c8e8f8,1
+leviathan:요르문간드,3c6c50,b8d0a0,1;붉은 레비아탄,b03020,f8c080,1;검은 레비아탄,20242c,6c7888,1;케토,4c7c78,c8e0d0,1;시서펀트,3c8c70,e0ecb8,.8;티아마트,5c3c90,d8b8e8,1;바쿠나와,2c5c9c,b8e0f0,1;하프구파,5c6870,b0b8b8,1;스킬라,6c3c60,c898b8,1;마카라,3c9c98,f0d890,.8
+nessie:챔프,4c6c48,b8c098,1;오고포고,2c5c58,90b0a0,1;모케레음벰베,7c6048,c0a888,1;천지 괴물,38404c,9ca4b0,1
+whitehorse:유니콘,fffdf8,f4c8e8,1,H;페가수스,ffffff,f0f4ff,1,W;알리콘,fff0fa,d8b8ff,1,H W;무지개 유니콘,ffc4e0,8ad8ff,1,H;검은 유니콘,1c1824,7a3ad0,1,H;검은 페가수스,242228,5c5868,1,W;그림자말,2c2c34,5c5c6c,1;나이트메어,1c1418,d84818,1.05;스바딜파리,d8d4cc,f8f4ec,1.15;아리온,3c342c,8c7c68,1;크산토스와 발리오스,d8a858,f8ecd0,1;푸카,18181c,3c3c44,.9;천마,f8f8f8,d8e8f8,1.05,W
+deer:페리톤,5c7c50,d0dcb8,1,W;케리네이아의 황금뿔 사슴,e8b440,fff4d0,1.05;에이크쉬르니르,b89868,f0e4c8,1.3;하얀 수사슴,ffffff,f4f4f8,1.1
+lion:네메아의 사자,e8b038,f8dc90,1.35;날개 사자,d8a050,f8ecd0,1.1,W;나라심하,e08c28,f8d080,1.2
+wolf:펜리르,3c4048,8c949c,1.6;스콜,e8a040,fce0a0,1.2;하티,a8b8d0,f0f4fc,1.2;늑대인간의 늑대,2c2624,6c5c50,1.2;와르그,4c3c30,8c7860,1.35;마르코시아스,302830,786078,1.2,W;루의 늑대,d8c8a8,f8f0e0,1
+husky:지옥개 헬하운드,1c1416,c83818,1.2;블랙 독,18181c,38383c,1.2;쿠시,3c8c48,a0d890,1.3;검은 셔크,141418,2c2c30,1.25;게리와 프레키,5c5c64,c8ccd4,1.15;삽살개 신,d0b890,f8ecd8,1
+boar:에리만토스의 멧돼지,3c2820,6c4c3c,1.5;칼리돈의 멧돼지,8c4c2c,c08860,1.5;굴린부르스티,f0b828,fff0a0,1.2;세흐림니르,a07058,d8b8a0,1.2;트루흐 트뤼스,2c2828,585050,1.5
+pig:금돼지,f0c030,fff0a8,1.2;날개 돼지,f8b8c0,ffe8ec,.8,W
+cow:아우둠라,f4f0e8,ffffff,1.4;카마데누,ffffff,f8e8d0,1.1,W;하토르의 소,d8a868,f8e8c8,1.1
+bison:크레타의 황소,f0ece4,ffffff,1.1;마라톤의 황소,8c3c24,c87c54,1.1;구갈안나,2c5c90,d8b050,1.6;난디,f8f8f4,ffffff,1.3;우마왕,4c2c24,a86c50,1.4;콜키스의 청동 황소,b87c38,e8c078,1.2
+goat:아말테이아,f8f4ec,ffffff,1.1;헤이드룬,e8d8b8,fff8e8,1.2;탕그리스니르,6c6058,b0a498,1.1;바포메트 염소,1c181a,4c4244,1.2,B
+sheep:황금 양,f8c830,fff0a0,1;크리소말로스,f0b820,ffe890,1.1,W
+bear:비외른,5c3c24,a88058,1.3;칼리스토 큰곰,8c94b8,e0e8f8,1.2
+gorilla:예티,f4f8fc,c8d8e8,1.25;빅풋,5c3c24,8c6c4c,1.25;사스콰치,3c2c20,6c5444,1.3;스쿵크 에이프,7c5c38,a8906c,1.1;킹 원숭이 신,2c2420,5c4c44,1.5
+goldmonkey:손오공,f0a830,f8dca8,1;하누만,f0b858,f8e8c0,1.3
+elephant:아이라바타,ffffff,f0f0f4,1.2;가네샤의 코끼리,d8a0a0,f8d8d0,1;베헤모스,5c5048,8c8074,1.4
+hippo:타와레트,8c6c8c,d0a8b0,1.1;베헤못 하마,4c4c44,7c7c70,1.7
+eagle:천둥새,2c4c8c,f0d060,2;로크,8c6c48,e8dcc0,2.2;흐레스벨그,8cb0d0,ffffff,2.1;가루다,d88c28,fff0c8,1.8;베드르폴니르,b8a888,f8f0e0,.8;카우카소스 독수리,3c2820,a07040,1.3;붕새,5c80a8,f0f4f8,2.2;호루스의 매,a86c38,f8ecd0,.9
+vulture:스팀팔로스의 새,8c7848,d8b868,1.2;알리칸토,f0c030,fff0a0,1
+snowyowl:아테나의 올빼미,b89c78,f4ecdc,.8;스트릭스,5c3428,b88868,1.1
+rooster:굴린캄비,f8c028,fff0a0,1.1;비도프니르,f0d880,ffffff,1.3;닭용,2c9c80,f0c040,1.1
+crow:바이브 카흐,1c1820,3c3448,1.1
+seal:셀키,6c7078,c8ccd0,1.1
+squirrel:라타토스크,c86428,f8e8c8,1.6
+hare:달토끼,ffffff,f4f8ff,1.1;아틀란티스 토끼,8cc0d8,f0fcff,1
+raccoon:분부쿠 너구리,8c6c4c,e0c8a0,1
+python:아펩,3c2830,c85030,1.4;암피스바에나,7c6838,d8c078,.8;티폰의 뱀,3c6048,b0b878,1.4;업구렁이,8c6c30,e8d088,1;아난타 셰샤,e0c060,fff4c8,1.5;하얀 뱀 신,fafaf6,f0e8e0,1.1;우로보로스,2c7c58,d8c050,1
+cobra:우라에우스,e0a828,2c60a8,1;메두사의 뱀,3c8c48,c0d878,.8;나가,2c80a0,e0e8b0,1.4
+komodo:샐러맨더,e84c18,f8c040,.9;파이어 드레이크,b8301c,f08838,1.1;타니와,3c6458,a8c0a0,1.3
+alligator:소베크의 악어,5c8c50,d8d098,1.1;마카라 악어,3c8c90,f0d890,1.1;쿠엘레브레,3c7840,c8c878,1.2,B
+frog:갓파 개구리,4c9c58,e8e0a0,1.6;헤케트,58b070,f0ecc0,1.2
+toad:삼족 두꺼비,e8b830,fff0a8,1.6;달 두꺼비,d8dce8,ffffff,1.3
+octopus:크라켄,8c2c34,e0a090,2.2;루스카,5c4c78,b8a8d0,2;아코로카무이,e03020,f8a080,2.2
+catfish:나마즈,3c4038,a8a890,2
+turtle:자라탄,4c6c50,b8b890,2.1;용궁 거북,48a080,f0e0a0,1.3
+bluewhale:케투스,3c5870,b8c8d0,1.1;바하무트 물고기,4c6cb0,d0e0f8,1.2;곤,2c4c74,a8c0d8,1.3`;
 // 제작기에만 있는 진짜 모형: 이름, 갈래, 사는 곳, 빠르기, 한 줄 설명, 울음소리를 빌릴 동물
 const CREX = {
  cat:['고양이','cat','farm',4,'야옹','puma'],catplain:['러시안블루','cat','farm',4,'초록 눈의 회색 고양이','puma'],siamese:['샴고양이','cat','farm',4,'얼굴과 발끝이 까매요','puma'],persian:['페르시안고양이','cat','farm',3,'길고 폭신한 털','puma'],
@@ -234,6 +318,16 @@ const CREX = {
  sparrow:['참새','bird','farm',3,'짹짹','magpie'],tit:['박새','bird','forest',3,'하얀 뺨','magpie'],robin:['유럽울새','bird','forest',3,'주황 가슴','magpie'],canary:['카나리아','bird','aviary',3,'노래를 잘해요','magpie'],swallow:['제비','bird','farm',4,'갈라진 꼬리','magpie'],kingfisher:['물총새','bird','wetland',3,'물고기 잡기 선수','magpie'],hummingbird:['벌새','bird','jungle',5,'세상에서 가장 작은 새','magpie'],woodpecker:['오색딱따구리','bird','forest',3,'나무를 콕콕','magpie'],budgie:['사랑앵무','bird','aviary',3,'작은 앵무새','cockatoo'],gull:['갈매기','bird','wetland',3,'바닷가의 새','goose'],hen:['암탉','bird','farm',3,'달걀을 낳아요','rooster'],chick:['병아리','bird','farm',2,'삐약삐약','magpie'],quail:['메추라기','bird','farm',3,'작고 통통해요','pigeon'],cormorant:['가마우지','bird','wetland',3,'잠수를 잘해요','duck'],
  koi:['비단잉어','sea','sea',3,'빨갛고 하얀 무늬','grouper'],goldfish:['금붕어','sea','sea',2,'하늘하늘한 꼬리','clown'],carp:['잉어','sea','sea',3,'강에 살아요','grouper'],salmon:['연어','sea','sea',4,'태어난 강으로 돌아가요','tuna'],trout:['무지개송어','sea','sea',4,'옆구리에 분홍 줄','tuna'],bream:['참돔','sea','sea',3,'분홍빛 물고기','grouper'],puffer:['복어','sea','sea',2,'몸을 부풀려요','clown'],catfish:['메기','sea','sea',2,'긴 수염','grouper'],swordfish:['황새치','sea','sea',5,'칼 같은 주둥이','tuna'],mola:['개복치','sea','sea',1,'납작하고 커다란 물고기','grouper'],flounder:['광어','sea','sea',2,'두 눈이 한쪽에 있어요','grouper'],stingray:['가오리','sea','sea',3,'바닥을 스르륵','manta'],bluewhale:['대왕고래','sea','sea',3,'지구에서 가장 큰 동물','beluga'],humpback:['혹등고래','sea','sea',3,'긴 가슴지느러미','beluga'],spermwhale:['향고래','sea','sea',3,'네모난 큰 머리','beluga'],seal:['점박이물범','sea','sea',3,'동글동글한 눈','sealion'],harpseal:['하프물범','sea','sea',2,'새하얀 아기 물범','sealion'],walrus:['바다코끼리','sea','sea',2,'기다란 엄니','sealion'],manatee:['매너티','sea','sea',1,'느긋한 바다소','hippo'],squid:['오징어','sea','sea',4,'다리가 열 개','octopus'],jellyfish:['해파리','sea','sea',1,'둥실둥실','octopus'],
  axolotl:['우파루파','rep','wetland',2,'웃는 얼굴과 분홍 아가미','chameleon'],salamander:['불도롱뇽','rep','forest',2,'노란 무늬','chameleon'],giantsalamander:['장수도롱뇽','rep','wetland',1,'가장 큰 도롱뇽','komodo'],gecko:['레오파드게코','rep','desert',3,'통통한 꼬리','chameleon'],mole:['두더지','small','farm',2,'삽 같은 앞발','mouse'],pangolin:['천산갑','small','forest',2,'온몸이 비늘','armadillo'],
+ // 신화와 전설 속 동물
+ wdragon:['드래곤','myth','jungle',4,'불을 뿜는 서양의 용','alligator'],wyvern:['와이번','myth','jungle',4,'다리가 두 개인 비룡','alligator'],hydra:['히드라','myth','wetland',2,'머리가 다섯 개인 물뱀','python'],yong:['용','myth','jungle',4,'여의주를 품고 비를 내리는 우리나라 용','tiger'],
+ imugi:['이무기','myth','wetland',3,'천 년을 기다려 용이 되는 큰 뱀','python'],fafnir:['파프니르','myth','desert',2,'황금을 지키는 북유럽의 용','alligator'],
+ phoenix:['불사조','myth','jungle',4,'불 속에서 다시 태어나요','peacock'],bonghwang:['봉황','myth','forest',4,'평화로울 때 나타나는 새','crane'],samjoko:['삼족오','myth','forest',4,'해 속에 사는 다리 셋 까마귀','crow'],
+ griffin:['그리핀','myth','savanna',5,'독수리와 사자가 하나로','eagle'],hippogriff:['히포그리프','myth','farm',5,'독수리와 말이 하나로','eagle'],cerberus:['케르베로스','myth','forest',4,'지하 세계 문지기, 머리 셋','wolf'],gumiho:['구미호','myth','forest',4,'꼬리가 아홉 개인 여우','fox'],nekomata:['네코마타','myth','farm',4,'꼬리가 둘로 갈라진 고양이','puma'],sleipnir:['슬레이프니르','myth','farm',5,'다리가 여덟 개인 말','whitehorse'],
+ manticore:['만티코어','myth','desert',4,'전갈 꼬리를 단 사자','lion'],chimera:['키메라','myth','savanna',3,'사자, 염소, 뱀이 한 몸에','lion'],sphinx:['스핑크스','myth','desert',3,'수수께끼를 내요','lioness'],nue:['누에','myth','forest',4,'원숭이 얼굴, 호랑이 몸, 뱀 꼬리','monkey'],ammit:['암무트','myth','desert',3,'악어 머리를 한 사자','croc'],
+ haetae:['해태','myth','forest',4,'불을 막아 주는 외뿔 동물','tiger'],girin:['기린(전설)','myth','forest',4,'사슴 몸에 용의 머리','deer'],hyunmu:['현무','myth','wetland',1,'북쪽을 지키는 거북과 뱀','tortoise'],bulgasari:['불가사리(전설)','myth','forest',2,'쇠를 먹는 동물','bear'],lamassu:['라마수','myth','desert',3,'궁전을 지키는 날개 황소','bison'],
+ centaur:['켄타우로스','myth','savanna',5,'윗몸은 사람, 아랫몸은 말','horse'],minotaur:['미노타우로스','myth','savanna',3,'미로에 사는 황소 머리','buffalo'],harpy:['하르피이아','myth','forest',4,'얼굴은 사람, 몸은 독수리','eagle'],injomyeon:['인면조','myth','wetland',3,'고구려 벽화의 사람 얼굴 새','crane'],anzu:['안주','myth','desert',4,'사자 머리를 한 폭풍 새','lion'],
+ cockatrice:['코카트리스','myth','farm',3,'수탉과 용이 하나로','rooster'],jackalope:['잭칼로프','myth','savanna',5,'사슴뿔이 난 토끼','hare'],quetzal:['케찰코아틀','myth','jungle',3,'깃털 달린 뱀','python'],basilisk:['바실리스크','myth','desert',3,'왕관을 쓴 뱀의 왕','cobra'],
+ hippocampus:['히포캄푸스','sea','sea',4,'앞은 말, 뒤는 물고기','seahorse'],capricorn:['카프리코른','sea','sea',3,'앞은 염소, 뒤는 물고기','seahorse'],mermaid:['인어','sea','sea',4,'바다에서 노래해요','beluga'],leviathan:['레비아탄','sea','sea',4,'거대한 바다 용','orca'],nessie:['네시','sea','sea',2,'네스호의 괴물','beluga'],
 };
 // 새 모형의 실제 크기 [길이, 키, 너비] m
-const CREZ = {axolotl:[0.37,0.07,0.12],beagle:[1.06,0.56,0.21],bichon:[0.69,0.53,0.21],bluewhale:[4.9,0.79,1.62],bream:[0.99,0.53,0.43],budgie:[0.39,0.16,0.11],bulldog:[0.97,0.69,0.36],canary:[0.31,0.16,0.12],carp:[1.13,0.54,0.54],cat:[0.76,0.37,0.13],catfish:[1.3,0.45,0.67],catplain:[0.76,0.37,0.13],chick:[0.26,0.15,0.11],cormorant:[0.83,0.61,0.28],dalmatian:[1.81,0.95,0.34],flounder:[1.24,0.17,0.88],gecko:[0.34,0.05,0.1],giantsalamander:[2.27,0.39,0.64],goldfish:[0.61,0.4,0.33],gull:[0.62,0.38,0.23],harpseal:[2.43,0.66,0.98],hen:[0.56,0.45,0.28],hummingbird:[0.26,0.09,0.07],humpback:[4.5,1,2.99],jellyfish:[0.82,1.36,0.82],kingfisher:[0.4,0.18,0.14],koi:[1.02,0.48,0.5],labrador:[1.71,0.9,0.36],maltese:[0.63,0.44,0.19],manatee:[2.62,0.79,1.15],mola:[1.4,2.16,0.6],mole:[0.58,0.16,0.19],pangolin:[1.59,0.41,0.35],persian:[0.77,0.37,0.15],poodle:[0.92,0.66,0.26],puffer:[0.57,0.37,0.47],pug:[0.71,0.52,0.21],quail:[0.28,0.17,0.15],retriever:[1.85,0.97,0.38],robin:[0.31,0.16,0.13],salamander:[0.34,0.05,0.1],salmon:[1.2,0.51,0.51],seal:[2.43,0.61,0.98],shepherd:[1.98,1.19,0.39],siamese:[0.76,0.37,0.12],sparrow:[0.32,0.17,0.12],spermwhale:[4.88,1.04,1.56],squid:[2.69,0.38,1.03],stingray:[2.05,0.24,1.57],swallow:[0.42,0.15,0.13],swordfish:[2.55,0.96,0.78],tit:[0.29,0.15,0.11],trout:[0.9,0.39,0.4],walrus:[2.43,0.75,0.98],woodpecker:[0.47,0.21,0.15]};
+const CREZ = {axolotl:[0.37,0.07,0.12],beagle:[1.06,0.56,0.21],bichon:[0.69,0.53,0.21],bluewhale:[4.9,0.79,1.62],bream:[0.99,0.53,0.43],budgie:[0.39,0.16,0.11],bulldog:[0.97,0.69,0.36],canary:[0.31,0.16,0.12],carp:[1.13,0.54,0.54],cat:[0.76,0.37,0.13],catfish:[1.3,0.45,0.67],catplain:[0.76,0.37,0.13],chick:[0.26,0.15,0.11],cormorant:[0.83,0.61,0.28],dalmatian:[1.81,0.95,0.34],flounder:[1.24,0.17,0.88],gecko:[0.34,0.05,0.1],giantsalamander:[2.27,0.39,0.64],goldfish:[0.61,0.4,0.33],gull:[0.62,0.38,0.23],harpseal:[2.43,0.66,0.98],hen:[0.56,0.45,0.28],hummingbird:[0.26,0.09,0.07],humpback:[4.5,1,2.99],jellyfish:[0.82,1.36,0.82],kingfisher:[0.4,0.18,0.14],koi:[1.02,0.48,0.5],labrador:[1.71,0.9,0.36],maltese:[0.63,0.44,0.19],manatee:[2.62,0.79,1.15],mola:[1.4,2.16,0.6],mole:[0.58,0.16,0.19],pangolin:[1.59,0.41,0.35],persian:[0.77,0.37,0.15],poodle:[0.92,0.66,0.26],puffer:[0.57,0.37,0.47],pug:[0.71,0.52,0.21],quail:[0.28,0.17,0.15],retriever:[1.85,0.97,0.38],robin:[0.31,0.16,0.13],salamander:[0.34,0.05,0.1],salmon:[1.2,0.51,0.51],seal:[2.43,0.61,0.98],shepherd:[1.98,1.19,0.39],siamese:[0.76,0.37,0.12],sparrow:[0.32,0.17,0.12],spermwhale:[4.88,1.04,1.56],squid:[2.69,0.38,1.03],stingray:[2.05,0.24,1.57],swallow:[0.42,0.15,0.13],swordfish:[2.55,0.96,0.78],tit:[0.29,0.15,0.11],trout:[0.9,0.39,0.4],walrus:[2.43,0.75,0.98],woodpecker:[0.47,0.21,0.15],ammit:[3.62,1.38,0.71],anzu:[2.18,1.15,0.76],basilisk:[5.68,0.37,0.57],bonghwang:[3.81,1.76,1.33],bulgasari:[3.29,1.71,1.01],capricorn:[2.98,1.41,0.66],centaur:[1.65,2.08,0.77],cerberus:[2.98,1.86,1.54],chimera:[3.21,1.96,0.79],cockatrice:[2.11,1.08,0.52],fafnir:[7.36,1.83,1.45],girin:[2.37,2.3,0.84],griffin:[3.02,1.88,0.77],gumiho:[2.12,1.35,1.4],haetae:[2.93,1.8,0.89],harpy:[1.58,1.21,0.68],hippocampus:[3.2,1.73,0.82],hippogriff:[1.95,2.09,0.59],hydra:[4.89,2.32,2.3],hyunmu:[2.36,1.74,1.56],imugi:[7.95,0.47,0.48],injomyeon:[1.28,2.33,0.54],jackalope:[0.82,0.74,0.28],lamassu:[1.88,2.63,0.75],leviathan:[6.59,1.32,1.43],manticore:[3.06,1.96,0.76],mermaid:[2.21,0.8,0.8],minotaur:[0.63,2.12,1.01],nekomata:[1.19,0.56,0.27],nessie:[5.1,1.73,2.33],nue:[2.6,1.63,0.65],phoenix:[3.24,1.43,1.02],quetzal:[6.09,0.39,0.53],samjoko:[1.01,0.62,0.34],sleipnir:[2.48,2.21,0.67],sphinx:[3.05,2.38,0.83],wdragon:[5.12,2.43,0.76],wyvern:[4.45,2.11,0.7],yong:[6.73,2.48,0.91]};
